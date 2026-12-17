@@ -1,7 +1,8 @@
+import type { PageParams, PageResult } from '@/types/paging'
 import { http } from '@/lib/http'
 
-export function pageFile(params: any) {
-  return http.get('/api/v1/file/page', { params }) as Promise<any>
+export function pageFile<T = any>(params: PageParams & Record<string, any> = {}) {
+  return http.get('/api/v1/file/page', { params }) as Promise<PageResult<T>>
 }
 
 export function getFileDetail(id: string, source: string) {

@@ -176,7 +176,7 @@ expect_code protect_delete_deny 403 "$(curl -sS -X POST -H "Authorization: $OPS_
 # ---------------------------------------------------------------------------
 echo "======== 3. 会话/文件数据范围（Self 仅本人） ========"
 # 超管在线；Self 用户拉 session/page 不应看到超管
-SPG="$(curl -sS "${SAUTH[@]}" "$BASE/session/page?page=1&page_size=50&realm=admin")"
+SPG="$(curl -sS "${SAUTH[@]}" "$BASE/session/page?current=1&size=50&realm=admin")"
 assert_ok session_scope_page "$SPG"
 printf '%s' "$SPG" | python3 -c "
 import sys, json
@@ -210,7 +210,7 @@ COMP="$(curl -sS -X POST "${AUTH[@]}" "$BASE/file/upload/complete" \
   -d "{\"object_key\":\"$OKEY\",\"upload_id\":\"$UPID\",\"parts\":[{\"part_number\":\"1\",\"size\":\"$SZ\",\"sha256\":\"$HASH\",\"etag\":\"$ETAG\"}]}")"
 assert_ok file_scope_complete "$COMP"
 FID="$(printf '%s' "$COMP" | json_get "['data']['id']")"
-FP="$(curl -sS "${SAUTH[@]}" "$BASE/file/page?page=1&page_size=50&source=sys&original_name=sec-scope.txt")"
+FP="$(curl -sS "${SAUTH[@]}" "$BASE/file/page?current=1&size=50&source=sys&original_name=sec-scope.txt")"
 assert_ok file_scope_page "$FP"
 printf '%s' "$FP" | python3 -c "
 import sys, json
@@ -221,7 +221,7 @@ assert all(i.get('id')!='$FID' for i in items), items
 " || { echo "FAIL file_scope leaked fid=$FID body=$FP" >&2; exit 1; }
 echo "OK   file_scope_owner_only"
 # biz_file：有文件权限即可分页（不套数据范围）；sys 非本人详情仍 403
-assert_ok file_biz_page_by_perm "$(curl -sS "${SAUTH[@]}" "$BASE/file/page?page=1&page_size=10&source=biz")"
+assert_ok file_biz_page_by_perm "$(curl -sS "${SAUTH[@]}" "$BASE/file/page?current=1&size=10&source=biz")"
 expect_code file_sys_detail_other 403 "$(curl -sS "${SAUTH[@]}" "$BASE/file/detail?id=$FID&source=sys")"
 curl -sS -X POST "${AUTH[@]}" "$BASE/file/delete" -d "{\"ids\":[\"$FID\"],\"source\":\"sys\"}" >/dev/null || true
 

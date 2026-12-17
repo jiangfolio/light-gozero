@@ -82,14 +82,14 @@ async function loadData() {
   tableLoading.value = true
   try {
     const resp = await pageFile({
-      page: String(pageNum.value),
-      page_size: String(pageSize.value),
+      current: pageNum.value,
+      size: pageSize.value,
       source: queryForm.source || 'sys',
       original_name: queryForm.original_name || undefined,
       object_key: queryForm.object_key || undefined,
       biz_type: queryForm.biz_type || undefined,
     })
-    tableData.value = resp.items ?? []
+    tableData.value = resp.records ?? []
     total.value = Number(resp.total || 0)
     selectedKeys.value = []
   } catch (e: unknown) {
@@ -110,8 +110,8 @@ function onReset() {
   onSearch()
 }
 
-function onPageChange(page: number, size: number) {
-  pageNum.value = page
+function onPageChange(current: number, size: number) {
+  pageNum.value = current
   pageSize.value = size
   loadData()
 }

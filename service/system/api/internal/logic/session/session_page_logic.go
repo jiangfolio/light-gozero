@@ -36,7 +36,7 @@ func (l *SessionPageLogic) SessionPage(req *types.SessionPageReq) (resp *types.S
 	if err != nil {
 		return nil, err
 	}
-	page, pageSize, err := paging.Parse(req.Page, req.PageSize)
+	page, pageSize, err := paging.Resolve(req.Current, req.Size)
 	if err != nil {
 		return nil, err
 	}
@@ -74,20 +74,20 @@ func (l *SessionPageLogic) SessionPage(req *types.SessionPageReq) (resp *types.S
 		})
 	}
 	return &types.SessionPageResp{
-		Items: items, Page: convert.Int64ToString(int64(page)), PageSize: convert.Int64ToString(int64(pageSize)),
-		Total: convert.Int64ToString(total),
+		Records: items, Current: int64(page), Size: int64(pageSize),
+		Total: total, Pages: paging.Pages(total, pageSize),
 	}, nil
 }
 
 // pageAdminScoped 全局走索引分页；否则拉全量在线用户，用库中 org_id 覆盖后再按 data_scope 过滤切页。
-func (l *SessionPageLogic) pageAdminScoped(store *session.Store, offset, pageSize int, kw string) ([]session.OnlineUser, int64, error) {
+func (l *SessionPageLogic) pageAdminScoped(store *session.Store, offset, size int, kw string) ([]session.OnlineUser, int64, error) {
 	opUID := reqctx.UserId(l.ctx)
 	scope, err := l.svcCtx.RbacGuard.ResolveDataScope(l.ctx, opUID)
 	if err != nil {
 		return nil, 0, err
 	}
 	if scope != nil && scope.All {
-		return store.PageOnlineUsers(l.ctx, offset, pageSize, kw)
+		return store.PageOnlineUsers(l.ctx, offset, size, kw)
 	}
 
 	all, err := store.ScanOnlineUsers(l.ctx)
@@ -111,7 +111,7 @@ func (l *SessionPageLogic) pageAdminScoped(store *session.Store, offset, pageSiz
 	if offset >= len(filtered) {
 		return []session.OnlineUser{}, total, nil
 	}
-	end := offset + pageSize
+	end := offset + size
 	if end > len(filtered) {
 		end = len(filtered)
 	}

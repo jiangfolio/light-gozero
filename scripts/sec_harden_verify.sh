@@ -72,11 +72,11 @@ print('OK   session_tokens_no_raw / id+masked')
 PY
 
 echo "== 2) kick by token_id requires reauth =="
-TID="$(python3 -c "import json; print(json.load(open('/tmp/sec_tokens.json'))['data']['items'][0]['id'])")"
+TID="$(python3 -c "import json; print(json.load(open('/tmp/sec_tokens.json'))['data']['records'][0]['id'])")"
 expect_code kick_no_reauth 403 "$(curl -sS -X POST "${AUTH[@]}" "$BASE/session/kick" -d "{\"realm\":\"admin\",\"user_id\":\"$ME\",\"token_id\":\"$TID\"}")"
 
 echo "== 3) config secrets masked on read =="
-CFG="$(curl -sS "${AUTH[@]}" "$BASE/config/page?page=1&page_size=50&group_name=storage")"
+CFG="$(curl -sS "${AUTH[@]}" "$BASE/config/page?current=1&size=50&group_name=storage")"
 expect_code config_page 200 "$CFG"
 printf '%s' "$CFG" > /tmp/sec_cfg.json
 python3 - <<'PY'
@@ -100,7 +100,7 @@ echo "== 5) file/public denied under private AccessMode =="
 expect_code file_public_private_mode 403 "$(curl -sS "$BASE/file/public?key=sys/nope")"
 
 echo "== 6) unauth sensitive endpoints =="
-expect_code unauth_user_page 401 "$(curl -sS "$BASE/user/page?page=1&page_size=1")"
+expect_code unauth_user_page 401 "$(curl -sS "$BASE/user/page?current=1&size=1")"
 expect_code unauth_role_bind 401 "$(curl -sS -X POST -H 'Content-Type: application/json' "$BASE/role/resource/bind" -d '{}')"
 expect_code unauth_download 401 "$(curl -sS "$BASE/file/download?key=x")"
 

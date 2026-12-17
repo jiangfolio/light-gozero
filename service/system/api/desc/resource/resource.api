@@ -62,8 +62,8 @@ type ResourceItem {
 }
 
 type ResourcePageReq {
-	Page     string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current *int64 `form:"current,optional"`
+	Size *int64 `form:"size,optional"`
 	Name     string `form:"name,optional"`
 	Type     string `form:"type,optional"`
 	ParentId string `form:"parent_id,optional"`
@@ -71,10 +71,11 @@ type ResourcePageReq {
 }
 
 type ResourcePageResp {
-	Items    []ResourceItem `json:"items"`
-	Page     string         `json:"page"`
-	PageSize string         `json:"page_size"`
-	Total    string         `json:"total"`
+	Records    []ResourceItem `json:"records"`
+	Current     int64         `json:"current"`
+	Size int64         `json:"size"`
+	Total    int64         `json:"total"`
+	Pages    int64 `json:"pages"`
 }
 
 // ResourceListReq 按父节点一次性拉子资源（如菜单下按钮）；必须带 parent_id，避免全表。

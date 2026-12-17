@@ -223,15 +223,15 @@ async function loadOverview() {
       loginFeedPage,
       operFeedPage,
     ] = await Promise.all([
-      fetchIfAllowed(canUserKpi.value, () => pageUser({ page: '1', page_size: '1' })),
-      fetchIfAllowed(canUserKpi.value, () => pageUser({ page: '1', page_size: '1', status: '1' })),
-      fetchIfAllowed(canOrgKpi.value, () => pageOrg({ page: '1', page_size: '1' })),
-      fetchIfAllowed(canRoleKpi.value, () => pageRole({ page: '1', page_size: '1' })),
-      fetchIfAllowed(canResourceKpi.value, () => pageResource({ page: '1', page_size: '1' })),
-      // page_size 不得超过服务端 MaxPageSize=100，禁止用超大页当 list
-      fetchIfAllowed(canLoginAudit.value, () => pageAuditLogin({ page: '1', page_size: '100' })),
-      fetchIfAllowed(canLoginAudit.value, () => pageAuditLogin({ page: '1', page_size: '5' })),
-      fetchIfAllowed(canOperAudit.value, () => pageAuditOper({ page: '1', page_size: '5' })),
+      fetchIfAllowed(canUserKpi.value, () => pageUser({ current: 1, size: 1 })),
+      fetchIfAllowed(canUserKpi.value, () => pageUser({ current: 1, size: 1, status: '1' })),
+      fetchIfAllowed(canOrgKpi.value, () => pageOrg({ current: 1, size: 1 })),
+      fetchIfAllowed(canRoleKpi.value, () => pageRole({ current: 1, size: 1 })),
+      fetchIfAllowed(canResourceKpi.value, () => pageResource({ current: 1, size: 1 })),
+      // size 不得超过服务端 MaxSize=100，禁止用超大页当 list
+      fetchIfAllowed(canLoginAudit.value, () => pageAuditLogin({ current: 1, size: 100 })),
+      fetchIfAllowed(canLoginAudit.value, () => pageAuditLogin({ current: 1, size: 5 })),
+      fetchIfAllowed(canOperAudit.value, () => pageAuditOper({ current: 1, size: 5 })),
     ])
 
     // 2. 回填有权限的 KPI；计数一律用 page.total，禁止拉全树再数节点
@@ -272,11 +272,11 @@ async function loadOverview() {
 
     // 3. 审计区：无登录审计权限则清空趋势与最近登录；无操作审计则清空最近操作
     loginTrend.value = loginTrendPage
-      ? aggregateLoginTrend(loginTrendPage.items ?? [])
+      ? aggregateLoginTrend(loginTrendPage.records ?? [])
       : emptyLoginTrend()
 
     recentLogins.value = canLoginAudit.value
-      ? (loginFeedPage?.items ?? []).map((row: any) => ({
+      ? (loginFeedPage?.records ?? []).map((row: any) => ({
           id: String(row.id),
           title: `${row.username || '-'} ${loginResultLabel[row.result] || row.result_name || row.result || ''}`,
           meta: [row.ip, row.message].filter(Boolean).join(' · ') || '-',
@@ -286,7 +286,7 @@ async function loadOverview() {
       : []
 
     recentOpers.value = canOperAudit.value
-      ? (operFeedPage?.items ?? []).map((row: any) => ({
+      ? (operFeedPage?.records ?? []).map((row: any) => ({
           id: String(row.id),
           title: [row.module, row.action].filter(Boolean).join(' / ') || row.path || '操作',
           meta: row.message || row.path || '-',

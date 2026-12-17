@@ -31,7 +31,7 @@ func (l *SecurityConfigPageLogic) SecurityConfigPage(req *types.SecurityConfigPa
 		return nil, err
 	}
 	// 2. 解析分页与可选状态
-	page, pageSize, err := paging.Parse(req.Page, req.PageSize)
+	page, pageSize, err := paging.Resolve(req.Current, req.Size)
 	if err != nil {
 		return nil, err
 	}
@@ -57,9 +57,9 @@ func (l *SecurityConfigPageLogic) SecurityConfigPage(req *types.SecurityConfigPa
 		items = append(items, *configlogic.ToConfigItem(&list[i]))
 	}
 	return &types.ConfigPageResp{
-		Items:    items,
-		Page:     convert.Int64ToString(int64(page)),
-		PageSize: convert.Int64ToString(int64(pageSize)),
-		Total:    convert.Int64ToString(total),
+		Records: items,
+		Current: int64(page),
+		Size:    int64(pageSize),
+		Total:   total, Pages: paging.Pages(total, pageSize),
 	}, nil
 }

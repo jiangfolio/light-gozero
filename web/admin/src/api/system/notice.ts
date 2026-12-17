@@ -1,3 +1,4 @@
+import type { PageParams, PageResult } from '@/types/paging'
 import { http } from '@/lib/http'
 
 export function createNotice(data: any) {
@@ -16,13 +17,13 @@ export function getNoticeDetail(id: any) {
   return http.get('/api/v1/notice/detail', { params: { id } }) as Promise<any>
 }
 
-export function pageNotice(params: any) {
-  return http.get('/api/v1/notice/page', { params }) as Promise<any>
+export function pageNotice<T = any>(params: PageParams & Record<string, any> = {}) {
+  return http.get('/api/v1/notice/page', { params }) as Promise<PageResult<T>>
 }
 
 /** 登录用户可读：仅已发布 */
-export function pagePublishedNotice(params: any) {
-  return http.get('/api/v1/notice/published/page', { params }) as Promise<any>
+export function pagePublishedNotice<T = any>(params: PageParams & Record<string, any> = {}) {
+  return http.get('/api/v1/notice/published/page', { params }) as Promise<PageResult<T>>
 }
 
 export function getPublishedNoticeDetail(id: any) {

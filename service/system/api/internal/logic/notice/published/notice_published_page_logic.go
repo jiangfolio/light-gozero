@@ -6,7 +6,6 @@ import (
 
 	"github.com/zeromicro/go-zero/core/logx"
 
-	"github.com/jiangbyte/light-gozero/common/convert"
 	"github.com/jiangbyte/light-gozero/common/paging"
 	noticemodel "github.com/jiangbyte/light-gozero/service/system/api/internal/model/notice"
 	"github.com/jiangbyte/light-gozero/service/system/api/internal/svc"
@@ -25,7 +24,7 @@ func NewNoticePublishedPageLogic(ctx context.Context, svcCtx *svc.ServiceContext
 
 func (l *NoticePublishedPageLogic) NoticePublishedPage(req *types.NoticePublishedPageReq) (resp *types.NoticePageResp, err error) {
 	// 1. 仅需登录；按端侧过滤已发布，缺省管理端
-	page, pageSize, err := paging.Parse(req.Page, req.PageSize)
+	page, pageSize, err := paging.Resolve(req.Current, req.Size)
 	if err != nil {
 		return nil, err
 	}
@@ -53,9 +52,9 @@ func (l *NoticePublishedPageLogic) NoticePublishedPage(req *types.NoticePublishe
 		items = append(items, noticelogic.ToPublishedNoticeInfo(&list[i]))
 	}
 	return &types.NoticePageResp{
-		Items:    items,
-		Page:     convert.Int64ToString(int64(page)),
-		PageSize: convert.Int64ToString(int64(pageSize)),
-		Total:    convert.Int64ToString(total),
+		Records: items,
+		Current: int64(page),
+		Size:    int64(pageSize),
+		Total:   total, Pages: paging.Pages(total, pageSize),
 	}, nil
 }

@@ -1,3 +1,4 @@
+import type { PageParams, PageResult } from '@/types/paging'
 import { http } from '@/lib/http'
 
 export function createBizUser(data: any) {
@@ -20,6 +21,6 @@ export function getBizUserDetail(id: any) {
   return http.get('/api/v1/biz/user/detail', { params: { id } }) as Promise<any>
 }
 
-export function pageBizUser(params: any) {
-  return http.get('/api/v1/biz/user/page', { params }) as Promise<any>
+export function pageBizUser<T = any>(params: PageParams & Record<string, any> = {}) {
+  return http.get('/api/v1/biz/user/page', { params }) as Promise<PageResult<T>>
 }

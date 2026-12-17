@@ -64,13 +64,13 @@ async function loadData() {
   tableLoading.value = true
   try {
     const resp = await pageAuditOper({
-      page: String(pageNum.value),
-      page_size: String(pageSize.value),
+      current: pageNum.value,
+      size: pageSize.value,
       username: queryForm.username || undefined,
       module: queryForm.module || undefined,
       result: queryForm.result,
     })
-    tableData.value = resp.items ?? []
+    tableData.value = resp.records ?? []
     total.value = Number(resp.total || 0)
   } catch (e: unknown) {
     const err = e as { message?: string }
@@ -90,8 +90,8 @@ function onReset() {
   onSearch()
 }
 
-function onPageChange(page: number, size: number) {
-  pageNum.value = page
+function onPageChange(current: number, size: number) {
+  pageNum.value = current
   pageSize.value = size
   loadData()
 }

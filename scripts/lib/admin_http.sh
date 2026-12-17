@@ -83,12 +83,11 @@ import sys, json
 d=json.load(sys.stdin)
 assert d.get('code')==200, d
 data=d.get('data') or {}
-for k in ('items','page','page_size','total'):
+for k in ('records','total','size','current','pages'):
   assert k in data, 'missing '+k
-assert isinstance(data['items'], list), 'items not list'
-assert isinstance(data['page'], str) and data['page'].isdigit(), data['page']
-assert isinstance(data['page_size'], str) and data['page_size'].isdigit(), data['page_size']
-assert isinstance(data['total'], str) and data['total'].isdigit(), data['total']
+assert isinstance(data['records'], list), 'records not list'
+for k in ('total','size','current','pages'):
+  assert isinstance(data[k], (int,float)) and not isinstance(data[k], bool), data[k]
 " || { echo "FAIL $name page_shape body=$body" >&2; exit 1; }
   echo "OK   $name.page_shape"
 }

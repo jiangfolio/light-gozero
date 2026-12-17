@@ -29,7 +29,7 @@ func (l *UserPageLogic) UserPage(req *types.UserPageReq) (resp *types.UserPageRe
 	if err := l.svcCtx.RbacGuard.Require(l.ctx, uid, perm.SystemUserPage); err != nil {
 		return nil, err
 	}
-	page, pageSize, err := paging.Parse(req.Page, req.PageSize)
+	page, pageSize, err := paging.Resolve(req.Current, req.Size)
 	if err != nil {
 		return nil, err
 	}
@@ -51,9 +51,8 @@ func (l *UserPageLogic) UserPage(req *types.UserPageReq) (resp *types.UserPageRe
 	scopeOrgIdStrs, selfUserIdStr, empty := datascope.ForUserPage(scope, uid, req.OrgId)
 	if empty {
 		return &types.UserPageResp{
-			Items: []types.UserItem{}, Page: convert.Int64ToString(int64(page)),
-			PageSize: convert.Int64ToString(int64(pageSize)), Total: "0",
-		}, nil
+			Records: []types.UserItem{}, Current: int64(page),
+			Size: int64(pageSize), Total: 0, Pages: 0}, nil
 	}
 	scopeOrgIds, _ := convert.ParseIDs(scopeOrgIdStrs)
 	selfUserId, _ := convert.ParseID(selfUserIdStr)
@@ -72,6 +71,6 @@ func (l *UserPageLogic) UserPage(req *types.UserPageReq) (resp *types.UserPageRe
 		items = append(items, *toUserItem(&list[i], nil))
 	}
 	return &types.UserPageResp{
-		Items: items, Page: convert.Int64ToString(int64(page)), PageSize: convert.Int64ToString(int64(pageSize)), Total: convert.Int64ToString(total),
+		Records: items, Current: int64(page), Size: int64(pageSize), Total: total, Pages: paging.Pages(total, pageSize),
 	}, nil
 }

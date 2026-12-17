@@ -28,7 +28,7 @@ func (l *BizUserPageLogic) BizUserPage(req *types.BizUserPageReq) (resp *types.B
 	if err := l.svcCtx.RbacGuard.Require(l.ctx, uid, perm.BizUserPage); err != nil {
 		return nil, err
 	}
-	page, pageSize, err := paging.Parse(req.Page, req.PageSize)
+	page, pageSize, err := paging.Resolve(req.Current, req.Size)
 	if err != nil {
 		return nil, err
 	}
@@ -52,7 +52,7 @@ func (l *BizUserPageLogic) BizUserPage(req *types.BizUserPageReq) (resp *types.B
 		items = append(items, *toBizUserItem(&list[i]))
 	}
 	return &types.BizUserPageResp{
-		Items: items, Page: convert.Int64ToString(int64(page)),
-		PageSize: convert.Int64ToString(int64(pageSize)), Total: convert.Int64ToString(total),
+		Records: items, Current: int64(page),
+		Size: int64(pageSize), Total: total, Pages: paging.Pages(total, pageSize),
 	}, nil
 }

@@ -1,3 +1,4 @@
+import type { PageParams, PageResult } from '@/types/paging'
 import { http } from '@/lib/http'
 
 export function createOrg(data: any) {
@@ -16,8 +17,8 @@ export function getOrgDetail(id: any) {
   return http.get('/api/v1/org/detail', { params: { id } }) as Promise<any>
 }
 
-export function pageOrg(params: any) {
-  return http.get('/api/v1/org/page', { params }) as Promise<any>
+export function pageOrg<T = any>(params: PageParams & Record<string, any> = {}) {
+  return http.get('/api/v1/org/page', { params }) as Promise<PageResult<T>>
 }
 
 export function treeOrg(params?: any) {

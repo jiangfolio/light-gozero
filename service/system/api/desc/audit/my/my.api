@@ -2,15 +2,15 @@ syntax = "v1"
 
 // AuditLoginMyPageReq 我的登录日志：用户名由后端取自登录态，前端不可传。
 type AuditLoginMyPageReq {
-	Page     string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current *int64 `form:"current,optional"`
+	Size *int64 `form:"size,optional"`
 	Result   string `form:"result,optional"`
 }
 
 // AuditOperMyPageReq 我的操作日志：用户名由后端取自登录态，前端不可传。
 type AuditOperMyPageReq {
-	Page     string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current *int64 `form:"current,optional"`
+	Size *int64 `form:"size,optional"`
 	Module   string `form:"module,optional"`
 	Result   string `form:"result,optional"`
 }

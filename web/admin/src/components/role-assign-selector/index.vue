@@ -122,8 +122,8 @@ const leftPagination = computed(() => ({
   size: 'small' as const,
   showSizeChanger: true,
   pageSizeOptions: ['10', '20', '50'],
-  onChange: (page: number, size: number) => {
-    leftPage.value = page
+  onChange: (current: number, size: number) => {
+    leftPage.value = current
     leftPageSize.value = size
   },
 }))
@@ -135,8 +135,8 @@ const rightPagination = computed(() => ({
   size: 'small' as const,
   showSizeChanger: true,
   pageSizeOptions: ['10', '20', '50'],
-  onChange: (page: number, size: number) => {
-    rightPage.value = page
+  onChange: (current: number, size: number) => {
+    rightPage.value = current
     rightPageSize.value = size
   },
 }))

@@ -69,8 +69,8 @@ function parseIntSafe(v: string | undefined, def: number) {
 async function loadData() {
   loading.value = true
   try {
-    const items = await fetchAllPages((page, pageSize) =>
-      pageSecurityConfig({ page: String(page), page_size: String(pageSize) }),
+    const items = await fetchAllPages((current, size) =>
+      pageSecurityConfig({ current, size }),
     )
     const map: Record<string, string> = {}
     for (const it of items) {

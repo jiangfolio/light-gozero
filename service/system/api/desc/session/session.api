@@ -11,8 +11,8 @@ type SessionStatsResp {
 }
 
 type SessionPageReq {
-	Page     string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current *int64 `form:"current,optional"`
+	Size *int64 `form:"size,optional"`
 	Realm    string `form:"realm,optional"` // admin | biz；缺省由逻辑返回业务错误
 	Username string `form:"username,optional"`
 }
@@ -29,10 +29,11 @@ type SessionItem {
 }
 
 type SessionPageResp {
-	Items    []SessionItem `json:"items"`
-	Page     string        `json:"page"`
-	PageSize string        `json:"page_size"`
-	Total    string        `json:"total"`
+	Records    []SessionItem `json:"records"`
+	Current     int64        `json:"current"`
+	Size int64        `json:"size"`
+	Total    int64        `json:"total"`
+	Pages    int64 `json:"pages"`
 }
 
 type SessionTokensReq {

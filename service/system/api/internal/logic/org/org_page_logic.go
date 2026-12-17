@@ -29,7 +29,7 @@ func (l *OrgPageLogic) OrgPage(req *types.OrgPageReq) (resp *types.OrgPageResp, 
 	if err := l.svcCtx.RbacGuard.Require(l.ctx, uid, perm.SystemOrgPage); err != nil {
 		return nil, err
 	}
-	page, pageSize, err := paging.Parse(req.Page, req.PageSize)
+	page, pageSize, err := paging.Resolve(req.Current, req.Size)
 	if err != nil {
 		return nil, err
 	}
@@ -51,9 +51,8 @@ func (l *OrgPageLogic) OrgPage(req *types.OrgPageReq) (resp *types.OrgPageResp, 
 	scopeOrgIdStrs, selfOrgIdStr, empty := datascope.ForOrgPage(scope, sess.OrgId)
 	if empty {
 		return &types.OrgPageResp{
-			Items: []types.OrgItem{}, Page: convert.Int64ToString(int64(page)),
-			PageSize: convert.Int64ToString(int64(pageSize)), Total: "0",
-		}, nil
+			Records: []types.OrgItem{}, Current: int64(page),
+			Size: int64(pageSize), Total: 0, Pages: 0}, nil
 	}
 	scopeOrgIds, _ := convert.ParseIDs(scopeOrgIdStrs)
 	selfOrgId, _ := convert.ParseID(selfOrgIdStr)
@@ -67,6 +66,6 @@ func (l *OrgPageLogic) OrgPage(req *types.OrgPageReq) (resp *types.OrgPageResp, 
 		items = append(items, *toOrgItem(&list[i]))
 	}
 	return &types.OrgPageResp{
-		Items: items, Page: convert.Int64ToString(int64(page)), PageSize: convert.Int64ToString(int64(pageSize)), Total: convert.Int64ToString(total),
+		Records: items, Current: int64(page), Size: int64(pageSize), Total: total, Pages: paging.Pages(total, pageSize),
 	}, nil
 }

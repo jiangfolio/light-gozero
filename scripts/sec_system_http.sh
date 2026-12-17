@@ -33,8 +33,8 @@ expect_code() {
 }
 
 echo "== unauth / bad token =="
-expect_code no_token 401 "$(curl -sS "$BASE/org/page?page=1&page_size=10")"
-expect_code bad_token 401 "$(curl -sS -H 'Authorization: deadbeef' "$BASE/org/page?page=1&page_size=10")"
+expect_code no_token 401 "$(curl -sS "$BASE/org/page?current=1&size=10")"
+expect_code bad_token 401 "$(curl -sS -H 'Authorization: deadbeef' "$BASE/org/page?current=1&size=10")"
 
 echo "== login for authed negatives =="
 CAP="$(curl -sS "$BASE/auth/captcha")"
@@ -47,8 +47,8 @@ TOKEN="$(printf '%s' "$LOGIN" | python3 -c "import sys,json; print(json.load(sys
 AUTH=(-H "Authorization: $TOKEN" -H 'Content-Type: application/json')
 
 echo "== page / batch limits =="
-expect_code page_size 400 "$(curl -sS "${AUTH[@]}" "$BASE/org/page?page=1&page_size=9999")"
-expect_code page_deep 400 "$(curl -sS "${AUTH[@]}" "$BASE/org/page?page=10001&page_size=10")"
+expect_code size_limit 400 "$(curl -sS "${AUTH[@]}" "$BASE/org/page?current=1&size=9999")"
+expect_code page_deep 400 "$(curl -sS "${AUTH[@]}" "$BASE/org/page?current=10001&size=10")"
 IDS="$(python3 -c "print(','.join(['\"x%d\"'%i for i in range(101)]))")"
 expect_code too_many_ids 400 "$(curl -sS -X POST "${AUTH[@]}" "$BASE/org/delete" -d "{\"ids\":[$IDS]}")"
 
@@ -90,7 +90,7 @@ fi
 echo "== bad token after lock-style revoke (delete session key) =="
 if [[ -n "${TOKEN:-}" ]]; then
   redis_cli DEL "admin:auth:token:$TOKEN" >/dev/null
-  expect_code revoked_token 401 "$(curl -sS -H "Authorization: $TOKEN" "$BASE/org/page?page=1&page_size=10")"
+  expect_code revoked_token 401 "$(curl -sS -H "Authorization: $TOKEN" "$BASE/org/page?current=1&size=10")"
 fi
 
 echo "ALL SEC PASSED"

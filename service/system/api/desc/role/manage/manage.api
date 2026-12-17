@@ -39,18 +39,19 @@ type RoleItem {
 }
 
 type RolePageReq {
-	Page     string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current *int64 `form:"current,optional"`
+	Size *int64 `form:"size,optional"`
 	Name     string `form:"name,optional"`
 	Code     string `form:"code,optional"`
 	Status   string `form:"status,optional"`
 }
 
 type RolePageResp {
-	Items    []RoleItem `json:"items"`
-	Page     string     `json:"page"`
-	PageSize string     `json:"page_size"`
-	Total    string     `json:"total"`
+	Records    []RoleItem `json:"records"`
+	Current     int64     `json:"current"`
+	Size int64     `json:"size"`
+	Total    int64     `json:"total"`
+	Pages    int64 `json:"pages"`
 }
 
 @server (

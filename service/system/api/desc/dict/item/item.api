@@ -23,8 +23,8 @@ type DictItemDetailReq {
 }
 
 type DictItemPageReq {
-	Page     string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current *int64 `form:"current,optional"`
+	Size *int64 `form:"size,optional"`
 	ParentId string `form:"parent_id"`
 	Label    string `form:"label,optional"`
 	Value    string `form:"value,optional"`
@@ -32,10 +32,11 @@ type DictItemPageReq {
 }
 
 type DictItemPageResp {
-	Items    []DictInfo `json:"items"`
-	Page     string     `json:"page"`
-	PageSize string     `json:"page_size"`
-	Total    string     `json:"total"`
+	Records    []DictInfo `json:"records"`
+	Current     int64     `json:"current"`
+	Size int64     `json:"size"`
+	Total    int64     `json:"total"`
+	Pages    int64 `json:"pages"`
 }
 
 @server (

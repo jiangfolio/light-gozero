@@ -121,13 +121,13 @@ async function loadData() {
   tableLoading.value = true
   try {
     const resp = await pageUser({
-      page: String(pageNum.value),
-      page_size: String(pageSize.value),
+      current: pageNum.value,
+      size: pageSize.value,
       username: queryForm.username || undefined,
       org_id: selectedOrgId.value || undefined,
       status: queryForm.status,
     })
-    tableData.value = resp.items ?? []
+    tableData.value = resp.records ?? []
     total.value = Number(resp.total || 0)
     selectedKeys.value = []
   } catch (e: unknown) {
@@ -148,8 +148,8 @@ function onReset() {
   onSearch()
 }
 
-function onPageChange(page: number, size: number) {
-  pageNum.value = page
+function onPageChange(current: number, size: number) {
+  pageNum.value = current
   pageSize.value = size
   loadData()
 }
@@ -297,8 +297,8 @@ async function openBindRoles(record: any) {
   roleUserId.value = record.id
   try {
     const [roles, detail] = await Promise.all([
-      fetchAllPages((page, pageSize) =>
-        pageRole({ page: String(page), page_size: String(pageSize) }),
+      fetchAllPages((current, size) =>
+        pageRole({ current, size }),
       ),
       getUserDetail(record.id),
     ])

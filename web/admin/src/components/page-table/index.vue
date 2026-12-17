@@ -121,8 +121,8 @@ const currentPageSize = computed({
   set: (value: number) => emit('update:pageSize', value),
 })
 
-function onPageChange(page: number, size: number) {
-  emit('change', page, size)
+function onPageChange(current: number, size: number) {
+  emit('change', current, size)
 }
 
 const showTotal = (t: number) => `共 ${t} 条`

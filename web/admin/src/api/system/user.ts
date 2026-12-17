@@ -1,3 +1,4 @@
+import type { PageParams, PageResult } from '@/types/paging'
 import { http } from '@/lib/http'
 import { ensureReauthTicket, reauthHeaders } from '@/lib/reauth'
 
@@ -32,8 +33,8 @@ export function getUserDetail(id: any) {
   return http.get('/api/v1/user/detail', { params: { id } }) as Promise<any>
 }
 
-export function pageUser(params: any) {
-  return http.get('/api/v1/user/page', { params }) as Promise<any>
+export function pageUser<T = any>(params: PageParams & Record<string, any> = {}) {
+  return http.get('/api/v1/user/page', { params }) as Promise<PageResult<T>>
 }
 
 export function bindUserRoles(userId: any, roleIds: any) {

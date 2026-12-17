@@ -106,7 +106,7 @@ refresh_reauth() {
 refresh_reauth init
 
 echo "== dict =="
-assert_ok dict_type_page "$(curl -sS "${AUTH[@]}" "$BASE/dict/type/page?page=1&page_size=20")"
+assert_ok dict_type_page "$(curl -sS "${AUTH[@]}" "$BASE/dict/type/page?current=1&size=20")"
 NEW_CODE="smoke_dict_$(date +%s)"
 DCREATE="$(curl -sS -X POST "${AUTH[@]}" "$BASE/dict/type/create" -d "{\"dict_code\":\"$NEW_CODE\",\"label\":\"冒烟字典\",\"sort\":\"0\",\"status\":\"1\"}")"
 assert_ok dict_type_create "$DCREATE"
@@ -115,7 +115,7 @@ assert_ok dict_type_detail "$(curl -sS "${AUTH[@]}" "$BASE/dict/type/detail?id=$
 ICREATE="$(curl -sS -X POST "${AUTH[@]}" "$BASE/dict/item/create" -d "{\"parent_id\":\"$DID\",\"label\":\"项A\",\"value\":\"a\",\"sort\":\"1\",\"status\":\"1\"}")"
 assert_ok dict_item_create "$ICREATE"
 IID="$(printf '%s' "$ICREATE" | json_get "['data']['id']")"
-assert_ok dict_item_page "$(curl -sS "${AUTH[@]}" "$BASE/dict/item/page?page=1&page_size=20&parent_id=$DID")"
+assert_ok dict_item_page "$(curl -sS "${AUTH[@]}" "$BASE/dict/item/page?current=1&size=20&parent_id=$DID")"
 assert_ok dict_item_detail "$(curl -sS "${AUTH[@]}" "$BASE/dict/item/detail?id=$IID")"
 assert_ok dict_item_update "$(curl -sS -X POST "${AUTH[@]}" "$BASE/dict/item/update" -d "{\"id\":\"$IID\",\"label\":\"项A改\"}")"
 assert_ok dict_type_update "$(curl -sS -X POST "${AUTH[@]}" "$BASE/dict/type/update" -d "{\"id\":\"$DID\",\"label\":\"冒烟字典改\"}")"
@@ -124,7 +124,7 @@ assert_ok dict_item_delete "$(curl -sS -X POST "${AUTH[@]}" "$BASE/dict/item/del
 assert_ok dict_type_delete "$(curl -sS -X POST "${AUTH[@]}" "$BASE/dict/type/delete" -d "{\"ids\":[\"$DID\"]}")"
 
 echo "== org =="
-assert_ok org_page "$(curl -sS "${AUTH[@]}" "$BASE/org/page?page=1&page_size=20")"
+assert_ok org_page "$(curl -sS "${AUTH[@]}" "$BASE/org/page?current=1&size=20")"
 assert_ok org_tree "$(curl -sS "${AUTH[@]}" "$BASE/org/tree")"
 assert_ok org_detail "$(curl -sS "${AUTH[@]}" "$BASE/org/detail?id=$ORG_ID")"
 OCREATE="$(curl -sS -X POST "${AUTH[@]}" "$BASE/org/create" -d "{\"parent_id\":\"$ORG_ID\",\"name\":\"冒烟组织\",\"code\":\"smoke_org_$(date +%s)\",\"sort\":\"9\",\"status\":\"1\"}")"
@@ -133,7 +133,7 @@ OID="$(printf '%s' "$OCREATE" | json_get "['data']['id']")"
 assert_ok org_update "$(curl -sS -X POST "${AUTH[@]}" "$BASE/org/update" -d "{\"id\":\"$OID\",\"name\":\"冒烟组织改\"}")"
 
 echo "== user =="
-assert_ok user_page "$(curl -sS "${AUTH[@]}" "$BASE/user/page?page=1&page_size=20")"
+assert_ok user_page "$(curl -sS "${AUTH[@]}" "$BASE/user/page?current=1&size=20")"
 UPWD="$(enc 'Smoke@123456')"
 UCREATE="$(curl -sS -X POST "${AUTH[@]}" "$BASE/user/create" -d "{\"org_id\":\"$ORG_ID\",\"username\":\"smoke_u_$(date +%s)\",\"password\":\"$UPWD\",\"nickname\":\"冒烟\",\"status\":\"1\"}")"
 assert_ok user_create "$UCREATE"
@@ -141,7 +141,7 @@ USER_ID="$(printf '%s' "$UCREATE" | json_get "['data']['id']")"
 assert_ok user_detail "$(curl -sS "${AUTH[@]}" "$BASE/user/detail?id=$USER_ID")"
 assert_ok user_update "$(curl -sS -X POST "${AUTH[@]}" "$BASE/user/update" -d "{\"id\":\"$USER_ID\",\"nickname\":\"冒烟改\"}")"
 # 绑非保护角色（sys_admin）；避免 smoke 依赖把 super_admin 绑给测试号
-ROLE_ID="$(curl -sS "${AUTH[@]}" "$BASE/role/page?page=1&page_size=20" | python3 -c "import sys,json; items=json.load(sys.stdin)['data']['items'];
+ROLE_ID="$(curl -sS "${AUTH[@]}" "$BASE/role/page?current=1&size=20" | python3 -c "import sys,json; items=json.load(sys.stdin)['data']['records'];
 print(next((i['id'] for i in items if i.get('code')=='sys_admin'), items[1]['id'] if len(items)>1 else items[0]['id']))")"
 refresh_reauth user_bind
 assert_ok user_bind "$(curl -sS -X POST "${AUTH_R[@]}" "$BASE/user/role/bind" -d "{\"user_id\":\"$USER_ID\",\"role_ids\":[\"$ROLE_ID\"]}")"
@@ -153,7 +153,7 @@ refresh_reauth user_unlock
 assert_ok user_unlock "$(curl -sS -X POST "${AUTH_R[@]}" "$BASE/user/unlock" -d "{\"id\":\"$USER_ID\"}")"
 
 echo "== biz user =="
-assert_ok biz_user_page "$(curl -sS "${AUTH[@]}" "$BASE/biz/user/page?page=1&page_size=20")"
+assert_ok biz_user_page "$(curl -sS "${AUTH[@]}" "$BASE/biz/user/page?current=1&size=20")"
 BU_NAME="smoke_biz_$(date +%s)"
 BUCREATE="$(curl -sS -X POST "${AUTH[@]}" "$BASE/biz/user/create" -d "{\"username\":\"$BU_NAME\",\"password\":\"$UPWD\",\"nickname\":\"门户冒烟\",\"status\":\"1\"}")"
 assert_ok biz_user_create "$BUCREATE"
@@ -163,22 +163,22 @@ assert_ok biz_user_update "$(curl -sS -X POST "${AUTH[@]}" "$BASE/biz/user/updat
 assert_ok biz_user_unlock "$(curl -sS -X POST "${AUTH[@]}" "$BASE/biz/user/unlock" -d "{\"id\":\"$BUID\"}")"
 
 echo "== role =="
-assert_ok role_page "$(curl -sS "${AUTH[@]}" "$BASE/role/page?page=1&page_size=20")"
+assert_ok role_page "$(curl -sS "${AUTH[@]}" "$BASE/role/page?current=1&size=20")"
 RCREATE="$(curl -sS -X POST "${AUTH[@]}" "$BASE/role/create" -d "{\"name\":\"冒烟角色\",\"code\":\"smoke_role_$(date +%s)\",\"data_scope\":\"1\",\"status\":\"1\"}")"
 assert_ok role_create "$RCREATE"
 RID="$(printf '%s' "$RCREATE" | json_get "['data']['id']")"
 assert_ok role_detail "$(curl -sS "${AUTH[@]}" "$BASE/role/detail?id=$RID")"
 assert_ok role_update "$(curl -sS -X POST "${AUTH[@]}" "$BASE/role/update" -d "{\"id\":\"$RID\",\"name\":\"冒烟角色改\",\"data_scope\":\"1\"}")"
-RES_ID="$(curl -sS "${AUTH[@]}" "$BASE/resource/page?page=1&page_size=5" | python3 -c "import sys,json; print(json.load(sys.stdin)['data']['items'][0]['id'])")"
+RES_ID="$(curl -sS "${AUTH[@]}" "$BASE/resource/page?current=1&size=5" | python3 -c "import sys,json; print(json.load(sys.stdin)['data']['records'][0]['id'])")"
 refresh_reauth role_bind
 assert_ok role_bind "$(curl -sS -X POST "${AUTH_R[@]}" "$BASE/role/resource/bind" -d "{\"role_id\":\"$RID\",\"resource_ids\":[\"$RES_ID\"]}")"
 refresh_reauth role_unbind
 assert_ok role_unbind "$(curl -sS -X POST "${AUTH_R[@]}" "$BASE/role/resource/unbind" -d "{\"role_id\":\"$RID\",\"resource_ids\":[\"$RES_ID\"]}")"
 
 echo "== resource =="
-assert_ok resource_page "$(curl -sS "${AUTH[@]}" "$BASE/resource/page?page=1&page_size=20")"
+assert_ok resource_page "$(curl -sS "${AUTH[@]}" "$BASE/resource/page?current=1&size=20")"
 # list 必须带 parent_id（按父节点拉子资源）
-DIR_ID="$(curl -sS "${AUTH[@]}" "$BASE/resource/page?page=1&page_size=5&type=directory" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d['data']['items'][0]['id'])")"
+DIR_ID="$(curl -sS "${AUTH[@]}" "$BASE/resource/page?current=1&size=5&type=directory" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d['data']['records'][0]['id'])")"
 assert_ok resource_list "$(curl -sS "${AUTH[@]}" "$BASE/resource/list?parent_id=$DIR_ID")"
 assert_ok resource_tree "$(curl -sS "${AUTH[@]}" "$BASE/resource/tree")"
 assert_ok resource_detail "$(curl -sS "${AUTH[@]}" "$BASE/resource/detail?id=$RES_ID")"
@@ -188,8 +188,8 @@ RSID="$(printf '%s' "$RSC" | json_get "['data']['id']")"
 assert_ok resource_update "$(curl -sS -X POST "${AUTH[@]}" "$BASE/resource/update" -d "{\"id\":\"$RSID\",\"name\":\"冒烟目录改\"}")"
 
 echo "== notice =="
-assert_ok notice_page "$(curl -sS "${AUTH[@]}" "$BASE/notice/page?page=1&page_size=20&side=admin")"
-assert_ok notice_published_page "$(curl -sS "${AUTH[@]}" "$BASE/notice/published/page?page=1&page_size=20&side=admin")"
+assert_ok notice_page "$(curl -sS "${AUTH[@]}" "$BASE/notice/page?current=1&size=20&side=admin")"
+assert_ok notice_published_page "$(curl -sS "${AUTH[@]}" "$BASE/notice/published/page?current=1&size=20&side=admin")"
 # 创建强制草稿，需带 side；发布后再验 published_detail
 NCREATE="$(curl -sS -X POST "${AUTH[@]}" "$BASE/notice/create" -d "{\"title\":\"冒烟公告\",\"content\":\"内容\",\"type\":\"1\",\"side\":\"admin\",\"sort\":\"0\"}")"
 assert_ok notice_create "$NCREATE"
@@ -210,7 +210,7 @@ if [[ -n "$EXIST_IDS" ]]; then
   IDS_JSON="$(python3 -c "print(','.join(['\"%s\"'%x for x in '$EXIST_IDS'.split(',') if x]))")"
   assert_ok shortcut_clear "$(curl -sS -X POST "${AUTH[@]}" "$BASE/shortcut/delete" -d "{\"ids\":[$IDS_JSON]}")"
 fi
-MENU_ID="$(curl -sS "${AUTH[@]}" "$BASE/resource/page?page=1&page_size=20&type=menu" | python3 -c "import sys,json; print(json.load(sys.stdin)['data']['items'][0]['id'])")"
+MENU_ID="$(curl -sS "${AUTH[@]}" "$BASE/resource/page?current=1&size=20&type=menu" | python3 -c "import sys,json; print(json.load(sys.stdin)['data']['records'][0]['id'])")"
 SC="$(curl -sS -X POST "${AUTH[@]}" "$BASE/shortcut/create" -d "{\"resource_id\":\"$MENU_ID\",\"sort\":\"1\"}")"
 assert_ok shortcut_create "$SC"
 SCID="$(printf '%s' "$SC" | json_get "['data']['id']")"
@@ -218,33 +218,33 @@ assert_ok shortcut_update "$(curl -sS -X POST "${AUTH[@]}" "$BASE/shortcut/updat
 
 echo "== session =="
 assert_ok session_stats "$(curl -sS "${AUTH[@]}" "$BASE/session/stats")"
-assert_ok session_page "$(curl -sS "${AUTH[@]}" "$BASE/session/page?page=1&page_size=20&realm=admin")"
+assert_ok session_page "$(curl -sS "${AUTH[@]}" "$BASE/session/page?current=1&size=20&realm=admin")"
 assert_ok session_tokens "$(curl -sS "${AUTH[@]}" "$BASE/session/tokens?realm=admin&user_id=$ME")"
 
 echo "== config / storage / security / audit =="
-assert_ok config_page "$(curl -sS "${AUTH[@]}" "$BASE/config/page?page=1&page_size=20")"
+assert_ok config_page "$(curl -sS "${AUTH[@]}" "$BASE/config/page?current=1&size=20")"
 # 专用页分组：显式 group 可拉 storage
-assert_ok config_page_storage "$(curl -sS "${AUTH[@]}" "$BASE/config/page?page=1&page_size=50&group_name=storage")"
+assert_ok config_page_storage "$(curl -sS "${AUTH[@]}" "$BASE/config/page?current=1&size=50&group_name=storage")"
 CFG_ROW="$(curl -sS "${AUTH[@]}" "$BASE/config/detail?config_key=storage.local.root")"
 assert_ok config_detail_storage "$CFG_ROW"
 ROOT_VAL="$(printf '%s' "$CFG_ROW" | json_get "['data']['config_value']")"
 assert_ok config_update_storage "$(curl -sS -X POST "${AUTH[@]}" "$BASE/config/update" -d "{\"items\":[{\"config_key\":\"storage.local.root\",\"config_value\":\"$ROOT_VAL\"}]}")"
 # 安全项禁止走普通 config/detail；从 security/page 取 TTL 原值再幂等更新
 assert_biz_code config_detail_security_deny 403 "$(curl -sS "${AUTH[@]}" "$BASE/config/detail?config_key=auth.token_ttl_seconds")"
-SEC_PAGE="$(curl -sS "${AUTH[@]}" "$BASE/config/security/page?page=1&page_size=50")"
+SEC_PAGE="$(curl -sS "${AUTH[@]}" "$BASE/config/security/page?current=1&size=50")"
 assert_ok config_security_page "$SEC_PAGE"
 TTL_VAL="$(printf '%s' "$SEC_PAGE" | python3 -c "
 import sys,json
-items=json.load(sys.stdin)['data']['items']
+items=json.load(sys.stdin)['data']['records']
 print(next(i['config_value'] for i in items if i.get('config_key')=='auth.token_ttl_seconds'))
 ")"
 [[ -n "$TTL_VAL" ]] || { echo "FAIL missing auth.token_ttl_seconds in security page" >&2; exit 1; }
 refresh_reauth security_update
 assert_ok config_security_update "$(curl -sS -X POST "${AUTH_R[@]}" "$BASE/config/security/update" -d "{\"items\":[{\"config_key\":\"auth.token_ttl_seconds\",\"config_value\":\"$TTL_VAL\"}]}")"
-assert_ok audit_login "$(curl -sS "${AUTH[@]}" "$BASE/audit/login/page?page=1&page_size=10")"
-assert_ok audit_oper "$(curl -sS "${AUTH[@]}" "$BASE/audit/oper/page?page=1&page_size=10")"
-assert_ok audit_my_login "$(curl -sS "${AUTH[@]}" "$BASE/audit/my/login/page?page=1&page_size=10")"
-assert_ok audit_my_oper "$(curl -sS "${AUTH[@]}" "$BASE/audit/my/oper/page?page=1&page_size=10")"
+assert_ok audit_login "$(curl -sS "${AUTH[@]}" "$BASE/audit/login/page?current=1&size=10")"
+assert_ok audit_oper "$(curl -sS "${AUTH[@]}" "$BASE/audit/oper/page?current=1&size=10")"
+assert_ok audit_my_login "$(curl -sS "${AUTH[@]}" "$BASE/audit/my/login/page?current=1&size=10")"
+assert_ok audit_my_oper "$(curl -sS "${AUTH[@]}" "$BASE/audit/my/oper/page?current=1&size=10")"
 assert_ok audit_integrity "$(curl -sS "${AUTH[@]}" "$BASE/audit/integrity/check?limit=20")"
 # 导出：超 31 天应业务 400；≤30 天返回 CSV（HTTP 200，非 JSON 包络）
 refresh_reauth audit_export_span

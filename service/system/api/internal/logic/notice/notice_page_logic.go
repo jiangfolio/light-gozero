@@ -5,7 +5,6 @@ import (
 
 	"github.com/zeromicro/go-zero/core/logx"
 
-	"github.com/jiangbyte/light-gozero/common/convert"
 	"github.com/jiangbyte/light-gozero/common/paging"
 	"github.com/jiangbyte/light-gozero/common/reqctx"
 	noticemodel "github.com/jiangbyte/light-gozero/service/system/api/internal/model/notice"
@@ -29,7 +28,7 @@ func (l *NoticePageLogic) NoticePage(req *types.NoticePageReq) (resp *types.Noti
 	if err := l.svcCtx.RbacGuard.Require(l.ctx, reqctx.UserId(l.ctx), perm.SystemNoticePage); err != nil {
 		return nil, err
 	}
-	page, pageSize, err := paging.Parse(req.Page, req.PageSize)
+	page, pageSize, err := paging.Resolve(req.Current, req.Size)
 	if err != nil {
 		return nil, err
 	}
@@ -65,9 +64,9 @@ func (l *NoticePageLogic) NoticePage(req *types.NoticePageReq) (resp *types.Noti
 		items = append(items, ToNoticeInfo(&list[i]))
 	}
 	return &types.NoticePageResp{
-		Items:    items,
-		Page:     convert.Int64ToString(int64(page)),
-		PageSize: convert.Int64ToString(int64(pageSize)),
-		Total:    convert.Int64ToString(total),
+		Records: items,
+		Current: int64(page),
+		Size:    int64(pageSize),
+		Total:   total, Pages: paging.Pages(total, pageSize),
 	}, nil
 }

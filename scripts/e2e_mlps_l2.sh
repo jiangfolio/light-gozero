@@ -78,14 +78,14 @@ for i in 1 2 3; do
 done
 ALIVE=0
 for t in "${TOKENS[@]}"; do
-  C="$(curl -sS -H "Authorization: $t" "$SYS/org/page?page=1&page_size=1" | code_of)"
+  C="$(curl -sS -H "Authorization: $t" "$SYS/org/page?current=1&size=1" | code_of)"
   if [[ "$C" == "200" ]]; then ALIVE=$((ALIVE+1)); fi
 done
 if [[ "$ALIVE" -gt 2 ]]; then
   echo "FAIL concurrent: alive=$ALIVE want<=2" >&2
   exit 1
 fi
-expect_code newest_alive 200 "$(curl -sS -H "Authorization: ${TOKENS[2]}" "$SYS/org/page?page=1&page_size=1")"
+expect_code newest_alive 200 "$(curl -sS -H "Authorization: ${TOKENS[2]}" "$SYS/org/page?current=1&size=1")"
 echo "OK   concurrent_sessions (alive=$ALIVE)"
 
 echo "== 2. lock kills existing sessions =="
@@ -149,10 +149,10 @@ RBAC_LOGIN="$(login_sys mlps_rbac "$PASS")"
 assert_ok rbac_user_login "$RBAC_LOGIN"
 RTOK="$(printf '%s' "$RBAC_LOGIN" | json_get "['data']['token']")"
 # 有权限时应能 login_page
-expect_code rbac_before 200 "$(curl -sS -H "Authorization: $RTOK" "$SYS/audit/login/page?page=1&page_size=1")"
+expect_code rbac_before 200 "$(curl -sS -H "Authorization: $RTOK" "$SYS/audit/login/page?current=1&size=1")"
 # 停用角色
 assert_ok role_disable "$(curl -sS -X POST "${AUTH[@]}" "$SYS/role/update" -d "{\"id\":\"$RID\",\"status\":\"0\"}")"
-expect_code rbac_after 403 "$(curl -sS -H "Authorization: $RTOK" "$SYS/audit/login/page?page=1&page_size=1")"
+expect_code rbac_after 403 "$(curl -sS -H "Authorization: $RTOK" "$SYS/audit/login/page?current=1&size=1")"
 echo "OK   disabled_role_no_perm"
 
 echo "== 4. idle timeout =="
@@ -179,7 +179,7 @@ info['last_active_at']=int(time.time())-60
 open('/tmp/mlps_sess.json','w').write(json.dumps(info))
 PY
 redis_cli SETEX "$KEY" 60 "$(cat /tmp/mlps_sess.json)" >/dev/null
-expect_code idle_expired 401 "$(curl -sS -H "Authorization: $ITOK" "$SYS/org/page?page=1&page_size=1")"
+expect_code idle_expired 401 "$(curl -sS -H "Authorization: $ITOK" "$SYS/org/page?current=1&size=1")"
 echo "OK   idle_timeout"
 
 echo "== 5. audit export =="

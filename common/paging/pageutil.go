@@ -1,41 +1,53 @@
 package paging
 
 import (
-	"github.com/jiangbyte/light-gozero/common/convert"
 	"github.com/jiangbyte/light-gozero/common/errorx"
 )
 
 const (
-	DefaultPageSize = 20
-	MaxPageSize     = 100
-	MaxPage         = 10000
+	DefaultCurrent = int64(1)
+	DefaultSize    = int64(10)
+	MaxSize        = int64(100)
+	MaxCurrent     = int64(10000)
 )
 
-// Parse 解析并校验分页参数（字符串入参）。
-func Parse(pageStr, pageSizeStr string) (page, pageSize int, err error) {
-	// 1. 页码、页大小必须显式传入，禁止缺省当全量
-	if pageStr == "" || pageSizeStr == "" {
-		return 0, 0, errorx.New(400, "页码和每页条数不能为空")
+// Resolve 应用分页默认值并校验参数。nil 表示调用方没有传该参数；显式传入的
+// 0 不会被当作缺省值。
+func Resolve(current, size *int64) (resolvedCurrent, resolvedSize int, err error) {
+	resolvedCurrent, err = resolveValue(current, DefaultCurrent, "页码无效", MaxCurrent, "页码超出上限")
+	if err != nil {
+		return 0, 0, err
 	}
-	page, err = convert.IntFromString(pageStr)
-	if err != nil || page < 1 {
-		return 0, 0, errorx.New(400, "页码无效")
+	resolvedSize, err = resolveValue(size, DefaultSize, "每页条数无效", MaxSize, "每页条数超出上限")
+	if err != nil {
+		return 0, 0, err
 	}
-	pageSize, err = convert.IntFromString(pageSizeStr)
-	if err != nil || pageSize < 1 {
-		return 0, 0, errorx.New(400, "每页条数无效")
+	return resolvedCurrent, resolvedSize, nil
+}
+
+func resolveValue(value *int64, defaultValue int64, invalidMessage string, max int64, maxMessage string) (int, error) {
+	n := defaultValue
+	if value != nil {
+		n = *value
 	}
-	// 2. 强制上限，禁止大 page_size 当 list，并限制深分页
-	if pageSize > MaxPageSize {
-		return 0, 0, errorx.New(400, "每页条数超出上限")
+	if n < 1 {
+		return 0, errorx.New(400, invalidMessage)
 	}
-	if page > MaxPage {
-		return 0, 0, errorx.New(400, "页码超出上限")
+	if n > max {
+		return 0, errorx.New(400, maxMessage)
 	}
-	return page, pageSize, nil
+	return int(n), nil
 }
 
 // Offset 计算 SQL OFFSET。
-func Offset(page, pageSize int) int {
-	return (page - 1) * pageSize
+func Offset(current, size int) int {
+	return (current - 1) * size
+}
+
+// Pages 返回总页数；空结果没有页。
+func Pages(total int64, size int) int64 {
+	if total <= 0 || size <= 0 {
+		return 0
+	}
+	return (total + int64(size) - 1) / int64(size)
 }

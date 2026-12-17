@@ -124,6 +124,6 @@ else
 fi
 
 echo "== 6. session bind config readable =="
-assert_ok security_page "$(curl -sS "${AUTH[@]}" "$SYS/config/security/page?page=1&page_size=50")"
+assert_ok security_page "$(curl -sS "${AUTH[@]}" "$SYS/config/security/page?current=1&size=50")"
 
 echo "ALL L3 CHECKS PASSED"

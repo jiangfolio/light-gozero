@@ -1,22 +1,23 @@
+import type { PageResult } from '@/types/paging'
+
 /**
  * 循环拉取分页直到取完或达上限（如下拉选项需要扁平全量列表时）。
- * 约定响应形如 `{ items, total }`。
+ * 响应直接采用 Page：`{ records, total, size, current, pages }`。
  */
-export async function fetchAllPages(
-  fetcher: (page: number, pageSize: number) => Promise<any>,
-  pageSize = 100,
+export async function fetchAllPages<T = any>(
+  fetcher: (current: number, size: number) => Promise<PageResult<T>>,
+  size = 100,
   maxPages = 50,
-): Promise<any[]> {
-  const all: any[] = []
-  let page = 1
-  while (page <= maxPages) {
-    const resp = await fetcher(page, pageSize)
-    all.push(...(resp.items ?? []))
-    const total = Number(resp.total || 0)
-    if (all.length >= total || (resp.items?.length ?? 0) < pageSize) {
+): Promise<T[]> {
+  const all: T[] = []
+  let current = 1
+  while (current <= maxPages) {
+    const resp = await fetcher(current, size)
+    all.push(...resp.records)
+    if (all.length >= resp.total || resp.records.length < size) {
       break
     }
-    page += 1
+    current += 1
   }
   return all
 }

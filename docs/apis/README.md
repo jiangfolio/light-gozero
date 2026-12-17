@@ -63,8 +63,8 @@
 
 列表类接口常见：
 
-- 入参（form）：`page`、`page_size`（string），以及可选筛选字段
-- 响应：`items`、`page`、`page_size`、`total`（多为 string）
+- 入参（query）：`current`、`size`，以及并列的业务筛选字段；省略时默认 `1`、`10`
+- 响应：统一包络的 `data` 直接使用 `records`、`total`、`size`、`current`、`pages`，分页数字为 JSON 数值，无记录时 `records` 为 `[]`
 
 ## 重新生成提示
 

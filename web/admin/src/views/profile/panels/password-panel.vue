@@ -40,8 +40,8 @@ const policyHint = computed(() => formatPasswordPolicyHint(policy))
 
 async function loadPolicy() {
   try {
-    const items = await fetchAllPages((page, pageSize) =>
-      pageSecurityConfig({ page: String(page), page_size: String(pageSize) }),
+    const items = await fetchAllPages((current, size) =>
+      pageSecurityConfig({ current, size }),
     )
     Object.assign(policy, parseAuthPublicPolicy(items))
   } catch {

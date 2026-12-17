@@ -39,7 +39,7 @@ func (l *AuditMyLoginPageLogic) AuditMyLoginPage(req *types.AuditLoginMyPageReq)
 		return nil, errorx.New(401, "未登录或登录已失效")
 	}
 	// 2. 分页参数与查询（按 user_id 精确匹配）
-	page, pageSize, err := paging.Parse(req.Page, req.PageSize)
+	page, pageSize, err := paging.Resolve(req.Current, req.Size)
 	if err != nil {
 		return nil, err
 	}
@@ -57,7 +57,7 @@ func (l *AuditMyLoginPageLogic) AuditMyLoginPage(req *types.AuditLoginMyPageReq)
 		})
 	}
 	return &types.AuditLoginPageResp{
-		Items: items, Page: convert.Int64ToString(int64(page)), PageSize: convert.Int64ToString(int64(pageSize)),
-		Total: convert.Int64ToString(total),
+		Records: items, Current: int64(page), Size: int64(pageSize),
+		Total: total, Pages: paging.Pages(total, pageSize),
 	}, nil
 }

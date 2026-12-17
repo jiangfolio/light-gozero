@@ -1,8 +1,8 @@
 syntax = "v1"
 
 type ConfigPageReq {
-	Page      string `form:"page"`
-	PageSize  string `form:"page_size"`
+	Current *int64 `form:"current,optional"`
+	Size *int64 `form:"size,optional"`
 	GroupName string `form:"group_name,optional"`
 	ConfigKey string `form:"config_key,optional"`
 	Status    string `form:"status,optional"`
@@ -23,10 +23,11 @@ type ConfigItem {
 }
 
 type ConfigPageResp {
-	Items    []ConfigItem `json:"items"`
-	Page     string       `json:"page"`
-	PageSize string       `json:"page_size"`
-	Total    string       `json:"total"`
+	Records    []ConfigItem `json:"records"`
+	Current     int64       `json:"current"`
+	Size int64       `json:"size"`
+	Total    int64       `json:"total"`
+	Pages    int64 `json:"pages"`
 }
 
 type ConfigDetailReq {

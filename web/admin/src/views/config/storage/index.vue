@@ -127,8 +127,8 @@ function onAllowedExtensionsChange(tags: string[]) {
 async function loadData() {
   loading.value = true
   try {
-    const items = await fetchAllPages((page, pageSize) =>
-      pageConfig({ page: String(page), page_size: String(pageSize), group_name: 'storage' }),
+    const items = await fetchAllPages((current, size) =>
+      pageConfig({ current, size, group_name: 'storage' }),
     )
     const map: Record<string, string> = {}
     for (const it of items) {

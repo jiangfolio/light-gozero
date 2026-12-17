@@ -38,7 +38,7 @@ func (l *FilePageLogic) FilePage(req *types.FilePageReq) (resp *types.FilePageRe
 	if err := l.svcCtx.RbacGuard.Require(l.ctx, uid, perm.SystemFilePage); err != nil {
 		return nil, err
 	}
-	page, pageSize, err := paging.Parse(req.Page, req.PageSize)
+	page, pageSize, err := paging.Resolve(req.Current, req.Size)
 	if err != nil {
 		return nil, err
 	}
@@ -92,9 +92,9 @@ func (l *FilePageLogic) FilePage(req *types.FilePageReq) (resp *types.FilePageRe
 		}
 	}
 	return &types.FilePageResp{
-		Items:    items,
-		Page:     convert.Int64ToString(int64(page)),
-		PageSize: convert.Int64ToString(int64(pageSize)),
-		Total:    convert.Int64ToString(total),
+		Records: items,
+		Current: int64(page),
+		Size:    int64(pageSize),
+		Total:   total, Pages: paging.Pages(total, pageSize),
 	}, nil
 }

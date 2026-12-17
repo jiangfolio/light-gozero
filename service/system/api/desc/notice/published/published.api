@@ -1,8 +1,8 @@
 syntax = "v1"
 
 type NoticePublishedPageReq {
-	Page     string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current *int64 `form:"current,optional"`
+	Size *int64 `form:"size,optional"`
 	Side     string `form:"side,optional"`
 	Title    string `form:"title,optional"`
 	Type     string `form:"type,optional"`

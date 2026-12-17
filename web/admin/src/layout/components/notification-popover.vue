@@ -55,8 +55,8 @@ const totalUnread = computed(() => tabs.reduce((sum, t) => sum + unreadOf(t.key)
 async function loadNotices() {
   loading.value = true
   try {
-    const resp = await pagePublishedNotice({ page: '1', page_size: '20', side: 'admin' })
-    lists.value.notice = (resp.items ?? []).map((row: any) => ({
+    const resp = await pagePublishedNotice({ current: 1, size: 20, side: 'admin' })
+    lists.value.notice = (resp.records ?? []).map((row: any) => ({
       id: String(row.id),
       title: row.title || '',
       content: row.content || '',

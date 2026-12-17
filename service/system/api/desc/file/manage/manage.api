@@ -21,8 +21,8 @@ type FileInfo {
 }
 
 type FilePageReq {
-	Page         string `form:"page"`
-	PageSize     string `form:"page_size"`
+	Current *int64 `form:"current,optional"`
+	Size *int64 `form:"size,optional"`
 	Source       string `form:"source,optional"`
 	OriginalName string `form:"original_name,optional"`
 	ObjectKey    string `form:"object_key,optional"`
@@ -30,10 +30,11 @@ type FilePageReq {
 }
 
 type FilePageResp {
-	Items    []FileInfo `json:"items"`
-	Page     string     `json:"page"`
-	PageSize string     `json:"page_size"`
-	Total    string     `json:"total"`
+	Records    []FileInfo `json:"records"`
+	Current     int64     `json:"current"`
+	Size int64     `json:"size"`
+	Total    int64     `json:"total"`
+	Pages    int64 `json:"pages"`
 }
 
 type FileDetailReq {

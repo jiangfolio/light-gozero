@@ -28,7 +28,7 @@ func (l *ResourcePageLogic) ResourcePage(req *types.ResourcePageReq) (resp *type
 	if err := l.svcCtx.RbacGuard.Require(l.ctx, reqctx.UserId(l.ctx), perm.SystemResourcePage); err != nil {
 		return nil, err
 	}
-	page, pageSize, err := paging.Parse(req.Page, req.PageSize)
+	page, pageSize, err := paging.Resolve(req.Current, req.Size)
 	if err != nil {
 		return nil, err
 	}
@@ -54,6 +54,6 @@ func (l *ResourcePageLogic) ResourcePage(req *types.ResourcePageReq) (resp *type
 		items = append(items, *toResourceItem(&list[i]))
 	}
 	return &types.ResourcePageResp{
-		Items: items, Page: convert.Int64ToString(int64(page)), PageSize: convert.Int64ToString(int64(pageSize)), Total: convert.Int64ToString(total),
+		Records: items, Current: int64(page), Size: int64(pageSize), Total: total, Pages: paging.Pages(total, pageSize),
 	}, nil
 }

@@ -1,8 +1,8 @@
 syntax = "v1"
 
 type AuditLoginPageReq {
-	Page     string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current *int64 `form:"current,optional"`
+	Size *int64 `form:"size,optional"`
 	Username string `form:"username,optional"`
 	Result   string `form:"result,optional"`
 }
@@ -20,10 +20,11 @@ type AuditLoginItem {
 }
 
 type AuditLoginPageResp {
-	Items    []AuditLoginItem `json:"items"`
-	Page     string           `json:"page"`
-	PageSize string           `json:"page_size"`
-	Total    string           `json:"total"`
+	Records    []AuditLoginItem `json:"records"`
+	Current     int64           `json:"current"`
+	Size int64           `json:"size"`
+	Total    int64           `json:"total"`
+	Pages    int64 `json:"pages"`
 }
 
 // AuditLoginExportReq 登录日志 CSV 导出（时间窗由逻辑校验必填，后端限制行数）。

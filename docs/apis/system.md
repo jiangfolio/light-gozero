@@ -378,8 +378,8 @@ type OrgItem struct {
 
 ```golang
 type OrgPageReq struct {
-	Page string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current *int64 `form:"current,optional"`
+	Size *int64 `form:"size,optional"`
 	Name string `form:"name,optional"`
 	Code string `form:"code,optional"`
 	Status string `form:"status,optional"`
@@ -390,10 +390,11 @@ type OrgPageReq struct {
 
 ```golang
 type OrgPageResp struct {
-	Items []OrgItem `json:"items"`
-	Page string `json:"page"`
-	PageSize string `json:"page_size"`
-	Total string `json:"total"`
+	Records []OrgItem `json:"records"`
+	Current int64 `json:"current"`
+	Size int64 `json:"size"`
+	Total int64 `json:"total"`
+	Pages int64 `json:"pages"`
 }
 
 type OrgItem struct {
@@ -553,8 +554,8 @@ type UserItem struct {
 
 ```golang
 type UserPageReq struct {
-	Page string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current *int64 `form:"current,optional"`
+	Size *int64 `form:"size,optional"`
 	Username string `form:"username,optional"`
 	OrgId string `form:"org_id,optional"`
 	Status string `form:"status,optional"`
@@ -565,10 +566,11 @@ type UserPageReq struct {
 
 ```golang
 type UserPageResp struct {
-	Items []UserItem `json:"items"`
-	Page string `json:"page"`
-	PageSize string `json:"page_size"`
-	Total string `json:"total"`
+	Records []UserItem `json:"records"`
+	Current int64 `json:"current"`
+	Size int64 `json:"size"`
+	Total int64 `json:"total"`
+	Pages int64 `json:"pages"`
 }
 
 type UserItem struct {
@@ -901,8 +903,8 @@ type RoleItem struct {
 
 ```golang
 type RolePageReq struct {
-	Page string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current *int64 `form:"current,optional"`
+	Size *int64 `form:"size,optional"`
 	Name string `form:"name,optional"`
 	Code string `form:"code,optional"`
 	Status string `form:"status,optional"`
@@ -913,10 +915,11 @@ type RolePageReq struct {
 
 ```golang
 type RolePageResp struct {
-	Items []RoleItem `json:"items"`
-	Page string `json:"page"`
-	PageSize string `json:"page_size"`
-	Total string `json:"total"`
+	Records []RoleItem `json:"records"`
+	Current int64 `json:"current"`
+	Size int64 `json:"size"`
+	Total int64 `json:"total"`
+	Pages int64 `json:"pages"`
 }
 
 type RoleItem struct {
@@ -1137,8 +1140,8 @@ type ResourceItem struct {
 
 ```golang
 type ResourcePageReq struct {
-	Page string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current *int64 `form:"current,optional"`
+	Size *int64 `form:"size,optional"`
 	Name string `form:"name,optional"`
 	Type string `form:"type,optional"`
 	ParentId string `form:"parent_id,optional"`
@@ -1150,10 +1153,11 @@ type ResourcePageReq struct {
 
 ```golang
 type ResourcePageResp struct {
-	Items []ResourceItem `json:"items"`
-	Page string `json:"page"`
-	PageSize string `json:"page_size"`
-	Total string `json:"total"`
+	Records []ResourceItem `json:"records"`
+	Current int64 `json:"current"`
+	Size int64 `json:"size"`
+	Total int64 `json:"total"`
+	Pages int64 `json:"pages"`
 }
 
 type ResourceItem struct {
@@ -1300,8 +1304,8 @@ type AuditLoginExportReq struct {
 
 ```golang
 type AuditLoginPageReq struct {
-	Page string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current *int64 `form:"current,optional"`
+	Size *int64 `form:"size,optional"`
 	Username string `form:"username,optional"`
 	Result string `form:"result,optional"`
 }
@@ -1311,10 +1315,11 @@ type AuditLoginPageReq struct {
 
 ```golang
 type AuditLoginPageResp struct {
-	Items []AuditLoginItem `json:"items"`
-	Page string `json:"page"`
-	PageSize string `json:"page_size"`
-	Total string `json:"total"`
+	Records []AuditLoginItem `json:"records"`
+	Current int64 `json:"current"`
+	Size int64 `json:"size"`
+	Total int64 `json:"total"`
+	Pages int64 `json:"pages"`
 }
 ```
 
@@ -1353,8 +1358,8 @@ type AuditOperExportReq struct {
 
 ```golang
 type AuditOperPageReq struct {
-	Page string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current *int64 `form:"current,optional"`
+	Size *int64 `form:"size,optional"`
 	Username string `form:"username,optional"`
 	Module string `form:"module,optional"`
 	Result string `form:"result,optional"`
@@ -1365,10 +1370,11 @@ type AuditOperPageReq struct {
 
 ```golang
 type AuditOperPageResp struct {
-	Items []AuditOperItem `json:"items"`
-	Page string `json:"page"`
-	PageSize string `json:"page_size"`
-	Total string `json:"total"`
+	Records []AuditOperItem `json:"records"`
+	Current int64 `json:"current"`
+	Size int64 `json:"size"`
+	Total int64 `json:"total"`
+	Pages int64 `json:"pages"`
 }
 ```
 
@@ -1385,8 +1391,8 @@ type AuditOperPageResp struct {
 
 ```golang
 type AuditLoginMyPageReq struct {
-	Page string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current *int64 `form:"current,optional"`
+	Size *int64 `form:"size,optional"`
 	Result string `form:"result,optional"`
 }
 ```
@@ -1395,10 +1401,11 @@ type AuditLoginMyPageReq struct {
 
 ```golang
 type AuditLoginPageResp struct {
-	Items []AuditLoginItem `json:"items"`
-	Page string `json:"page"`
-	PageSize string `json:"page_size"`
-	Total string `json:"total"`
+	Records []AuditLoginItem `json:"records"`
+	Current int64 `json:"current"`
+	Size int64 `json:"size"`
+	Total int64 `json:"total"`
+	Pages int64 `json:"pages"`
 }
 ```
 
@@ -1413,8 +1420,8 @@ type AuditLoginPageResp struct {
 
 ```golang
 type AuditOperMyPageReq struct {
-	Page string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current *int64 `form:"current,optional"`
+	Size *int64 `form:"size,optional"`
 	Module string `form:"module,optional"`
 	Result string `form:"result,optional"`
 }
@@ -1424,10 +1431,11 @@ type AuditOperMyPageReq struct {
 
 ```golang
 type AuditOperPageResp struct {
-	Items []AuditOperItem `json:"items"`
-	Page string `json:"page"`
-	PageSize string `json:"page_size"`
-	Total string `json:"total"`
+	Records []AuditOperItem `json:"records"`
+	Current int64 `json:"current"`
+	Size int64 `json:"size"`
+	Total int64 `json:"total"`
+	Pages int64 `json:"pages"`
 }
 ```
 
@@ -1478,8 +1486,8 @@ type ConfigItem struct {
 
 ```golang
 type ConfigPageReq struct {
-	Page string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current *int64 `form:"current,optional"`
+	Size *int64 `form:"size,optional"`
 	GroupName string `form:"group_name,optional"`
 	ConfigKey string `form:"config_key,optional"`
 	Status string `form:"status,optional"`
@@ -1490,10 +1498,11 @@ type ConfigPageReq struct {
 
 ```golang
 type ConfigPageResp struct {
-	Items []ConfigItem `json:"items"`
-	Page string `json:"page"`
-	PageSize string `json:"page_size"`
-	Total string `json:"total"`
+	Records []ConfigItem `json:"records"`
+	Current int64 `json:"current"`
+	Size int64 `json:"size"`
+	Total int64 `json:"total"`
+	Pages int64 `json:"pages"`
 }
 
 type ConfigItem struct {
@@ -1562,8 +1571,8 @@ type ConfigUpdateReq struct {
 
 ```golang
 type SecurityConfigPageReq struct {
-	Page string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current *int64 `form:"current,optional"`
+	Size *int64 `form:"size,optional"`
 	ConfigKey string `form:"config_key,optional"`
 	Status string `form:"status,optional"`
 }
@@ -1573,10 +1582,11 @@ type SecurityConfigPageReq struct {
 
 ```golang
 type ConfigPageResp struct {
-	Items []ConfigItem `json:"items"`
-	Page string `json:"page"`
-	PageSize string `json:"page_size"`
-	Total string `json:"total"`
+	Records []ConfigItem `json:"records"`
+	Current int64 `json:"current"`
+	Size int64 `json:"size"`
+	Total int64 `json:"total"`
+	Pages int64 `json:"pages"`
 }
 
 type ConfigItem struct {
@@ -1731,8 +1741,8 @@ type DictInfo struct {
 
 ```golang
 type DictTypePageReq struct {
-	Page string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current *int64 `form:"current,optional"`
+	Size *int64 `form:"size,optional"`
 	DictCode string `form:"dict_code,optional"`
 	Label string `form:"label,optional"`
 	Status string `form:"status,optional"`
@@ -1743,10 +1753,11 @@ type DictTypePageReq struct {
 
 ```golang
 type DictTypePageResp struct {
-	Items []DictInfo `json:"items"`
-	Page string `json:"page"`
-	PageSize string `json:"page_size"`
-	Total string `json:"total"`
+	Records []DictInfo `json:"records"`
+	Current int64 `json:"current"`
+	Size int64 `json:"size"`
+	Total int64 `json:"total"`
+	Pages int64 `json:"pages"`
 }
 
 type DictInfo struct {
@@ -1882,8 +1893,8 @@ type DictInfo struct {
 
 ```golang
 type DictItemPageReq struct {
-	Page string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current *int64 `form:"current,optional"`
+	Size *int64 `form:"size,optional"`
 	ParentId string `form:"parent_id"`
 	Label string `form:"label,optional"`
 	Value string `form:"value,optional"`
@@ -1895,10 +1906,11 @@ type DictItemPageReq struct {
 
 ```golang
 type DictItemPageResp struct {
-	Items []DictInfo `json:"items"`
-	Page string `json:"page"`
-	PageSize string `json:"page_size"`
-	Total string `json:"total"`
+	Records []DictInfo `json:"records"`
+	Current int64 `json:"current"`
+	Size int64 `json:"size"`
+	Total int64 `json:"total"`
+	Pages int64 `json:"pages"`
 }
 
 type DictInfo struct {
@@ -2036,8 +2048,8 @@ type NoticeInfo struct {
 
 ```golang
 type NoticePageReq struct {
-	Page string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current *int64 `form:"current,optional"`
+	Size *int64 `form:"size,optional"`
 	Side string `form:"side,optional"`
 	Title string `form:"title,optional"`
 	Type string `form:"type,optional"`
@@ -2049,10 +2061,11 @@ type NoticePageReq struct {
 
 ```golang
 type NoticePageResp struct {
-	Items []NoticeInfo `json:"items"`
-	Page string `json:"page"`
-	PageSize string `json:"page_size"`
-	Total string `json:"total"`
+	Records []NoticeInfo `json:"records"`
+	Current int64 `json:"current"`
+	Size int64 `json:"size"`
+	Total int64 `json:"total"`
+	Pages int64 `json:"pages"`
 }
 
 type NoticeInfo struct {
@@ -2118,8 +2131,8 @@ type NoticeInfo struct {
 
 ```golang
 type NoticePublishedPageReq struct {
-	Page string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current *int64 `form:"current,optional"`
+	Size *int64 `form:"size,optional"`
 	Side string `form:"side,optional"`
 	Title string `form:"title,optional"`
 	Type string `form:"type,optional"`
@@ -2130,10 +2143,11 @@ type NoticePublishedPageReq struct {
 
 ```golang
 type NoticePageResp struct {
-	Items []NoticeInfo `json:"items"`
-	Page string `json:"page"`
-	PageSize string `json:"page_size"`
-	Total string `json:"total"`
+	Records []NoticeInfo `json:"records"`
+	Current int64 `json:"current"`
+	Size int64 `json:"size"`
+	Total int64 `json:"total"`
+	Pages int64 `json:"pages"`
 }
 
 type NoticeInfo struct {
@@ -2252,8 +2266,8 @@ type FileInfo struct {
 
 ```golang
 type FilePageReq struct {
-	Page string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current *int64 `form:"current,optional"`
+	Size *int64 `form:"size,optional"`
 	Source string `form:"source,optional"`
 	OriginalName string `form:"original_name,optional"`
 	ObjectKey string `form:"object_key,optional"`
@@ -2265,10 +2279,11 @@ type FilePageReq struct {
 
 ```golang
 type FilePageResp struct {
-	Items []FileInfo `json:"items"`
-	Page string `json:"page"`
-	PageSize string `json:"page_size"`
-	Total string `json:"total"`
+	Records []FileInfo `json:"records"`
+	Current int64 `json:"current"`
+	Size int64 `json:"size"`
+	Total int64 `json:"total"`
+	Pages int64 `json:"pages"`
 }
 
 type FileInfo struct {
@@ -2405,7 +2420,7 @@ type FileUploadCompleteReq struct {
 type FileUploadCompleteResp struct {
 	Id string `json:"id"`
 	ObjectKey string `json:"object_key"`
-	Size string `json:"size"`
+	Size int64 `json:"size"`
 	MerkleSha256 string `json:"merkle_sha256"`
 	ChunkCount string `json:"chunk_count"`
 	Url string `json:"url,optional"`
@@ -2468,7 +2483,7 @@ type FilePutPartReq struct {
 ```golang
 type FilePutPartResp struct {
 	PartNumber string `json:"part_number"`
-	Size string `json:"size"`
+	Size int64 `json:"size"`
 	Sha256 string `json:"sha256"`
 }
 ```
@@ -2701,8 +2716,8 @@ type BizUserItem struct {
 
 ```golang
 type BizUserPageReq struct {
-	Page string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current *int64 `form:"current,optional"`
+	Size *int64 `form:"size,optional"`
 	Username string `form:"username,optional"`
 	Status string `form:"status,optional"`
 }
@@ -2712,10 +2727,11 @@ type BizUserPageReq struct {
 
 ```golang
 type BizUserPageResp struct {
-	Items []BizUserItem `json:"items"`
-	Page string `json:"page"`
-	PageSize string `json:"page_size"`
-	Total string `json:"total"`
+	Records []BizUserItem `json:"records"`
+	Current int64 `json:"current"`
+	Size int64 `json:"size"`
+	Total int64 `json:"total"`
+	Pages int64 `json:"pages"`
 }
 
 type BizUserItem struct {
@@ -2807,8 +2823,8 @@ type SessionKickReq struct {
 
 ```golang
 type SessionPageReq struct {
-	Page string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current *int64 `form:"current,optional"`
+	Size *int64 `form:"size,optional"`
 	Realm string `form:"realm,optional"` // admin | biz；缺省由逻辑返回业务错误
 	Username string `form:"username,optional"`
 }
@@ -2818,10 +2834,11 @@ type SessionPageReq struct {
 
 ```golang
 type SessionPageResp struct {
-	Items []SessionItem `json:"items"`
-	Page string `json:"page"`
-	PageSize string `json:"page_size"`
-	Total string `json:"total"`
+	Records []SessionItem `json:"records"`
+	Current int64 `json:"current"`
+	Size int64 `json:"size"`
+	Total int64 `json:"total"`
+	Pages int64 `json:"pages"`
 }
 ```
 

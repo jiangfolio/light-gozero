@@ -1,3 +1,4 @@
+import type { PageParams, PageResult } from '@/types/paging'
 import { http } from '@/lib/http'
 import { ensureReauthTicket, reauthHeaders } from '@/lib/reauth'
 
@@ -6,8 +7,8 @@ export function fetchPublicConfig() {
   return http.get('/api/v1/config/public') as Promise<any>
 }
 
-export function pageConfig(params: any) {
-  return http.get('/api/v1/config/page', { params }) as Promise<any>
+export function pageConfig<T = any>(params: PageParams & Record<string, any> = {}) {
+  return http.get('/api/v1/config/page', { params }) as Promise<PageResult<T>>
 }
 
 export function getConfigDetail(params: any) {

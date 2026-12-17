@@ -55,24 +55,24 @@ async function loadData() {
     // 1. 关键字优先当 dict_code，否则当 label（后端无统一 keywords）
     const kw = queryForm.keywords.trim()
     const resp = await pageDictType({
-      page: String(pageNum.value),
-      page_size: String(pageSize.value),
+      current: pageNum.value,
+      size: itemPageSize.value,
       dict_code: kw.includes('_') || /^[A-Za-z0-9_]+$/.test(kw) ? kw || undefined : undefined,
       label: kw && !/^[A-Za-z0-9_]+$/.test(kw) ? kw : undefined,
       status: queryForm.status,
     })
     // 若关键字像编码但无结果，再按 label 兜底一次（同页）
-    if (kw && (resp.items?.length ?? 0) === 0 && /^[A-Za-z0-9_]+$/.test(kw)) {
+    if (kw && (resp.records?.length ?? 0) === 0 && /^[A-Za-z0-9_]+$/.test(kw)) {
       const byLabel = await pageDictType({
-        page: String(pageNum.value),
-        page_size: String(pageSize.value),
+        current: pageNum.value,
+        size: itemPageSize.value,
         label: kw,
         status: queryForm.status,
       })
-      tableData.value = byLabel.items ?? []
+      tableData.value = byLabel.records ?? []
       total.value = Number(byLabel.total || 0)
     } else {
-      tableData.value = resp.items ?? []
+      tableData.value = resp.records ?? []
       total.value = Number(resp.total || 0)
     }
     selectedKeys.value = []
@@ -94,8 +94,8 @@ function onReset() {
   onSearch()
 }
 
-function onPageChange(page: number, size: number) {
-  pageNum.value = page
+function onPageChange(current: number, size: number) {
+  pageNum.value = current
   pageSize.value = size
   loadData()
 }
@@ -234,13 +234,13 @@ async function loadItems() {
   try {
     const kw = itemQuery.keywords.trim()
     const resp = await pageDictItem({
-      page: String(itemPageNum.value),
-      page_size: String(itemPageSize.value),
+      current: itemPageNum.value,
+      size: itemPageSize.value,
       parent_id: currentType.value.id,
       label: kw || undefined,
       status: itemQuery.status,
     })
-    itemData.value = resp.items ?? []
+    itemData.value = resp.records ?? []
     itemTotal.value = Number(resp.total || 0)
     itemSelectedKeys.value = []
   } catch (e: unknown) {
@@ -269,8 +269,8 @@ function onItemReset() {
   onItemSearch()
 }
 
-function onItemPageChange(page: number, size: number) {
-  itemPageNum.value = page
+function onItemPageChange(current: number, size: number) {
+  itemPageNum.value = current
   itemPageSize.value = size
   loadItems()
 }

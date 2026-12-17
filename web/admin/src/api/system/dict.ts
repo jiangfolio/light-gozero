@@ -1,3 +1,4 @@
+import type { PageParams, PageResult } from '@/types/paging'
 import { http } from '@/lib/http'
 
 export function createDictType(data: any) {
@@ -16,8 +17,8 @@ export function getDictTypeDetail(id: any) {
   return http.get('/api/v1/dict/type/detail', { params: { id } }) as Promise<any>
 }
 
-export function pageDictType(params: any) {
-  return http.get('/api/v1/dict/type/page', { params }) as Promise<any>
+export function pageDictType<T = any>(params: PageParams & Record<string, any> = {}) {
+  return http.get('/api/v1/dict/type/page', { params }) as Promise<PageResult<T>>
 }
 
 export function createDictItem(data: any) {
@@ -36,8 +37,8 @@ export function getDictItemDetail(id: any) {
   return http.get('/api/v1/dict/item/detail', { params: { id } }) as Promise<any>
 }
 
-export function pageDictItem(params: any) {
-  return http.get('/api/v1/dict/item/page', { params }) as Promise<any>
+export function pageDictItem<T = any>(params: PageParams & Record<string, any> = {}) {
+  return http.get('/api/v1/dict/item/page', { params }) as Promise<PageResult<T>>
 }
 
 export function getDictByCode(dictCode: any) {

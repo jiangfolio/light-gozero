@@ -35,23 +35,24 @@ type AuditLoginItem struct {
 }
 
 type AuditLoginMyPageReq struct {
-	Page     string `form:"page"`
-	PageSize string `form:"page_size"`
-	Result   string `form:"result,optional"`
+	Current *int64 `form:"current,optional"`
+	Size    *int64 `form:"size,optional"`
+	Result  string `form:"result,optional"`
 }
 
 type AuditLoginPageReq struct {
-	Page     string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current  *int64 `form:"current,optional"`
+	Size     *int64 `form:"size,optional"`
 	Username string `form:"username,optional"`
 	Result   string `form:"result,optional"`
 }
 
 type AuditLoginPageResp struct {
-	Items    []AuditLoginItem `json:"items"`
-	Page     string           `json:"page"`
-	PageSize string           `json:"page_size"`
-	Total    string           `json:"total"`
+	Records []AuditLoginItem `json:"records"`
+	Current int64            `json:"current"`
+	Size    int64            `json:"size"`
+	Total   int64            `json:"total"`
+	Pages   int64            `json:"pages"`
 }
 
 type AuditOperExportReq struct {
@@ -80,25 +81,26 @@ type AuditOperItem struct {
 }
 
 type AuditOperMyPageReq struct {
-	Page     string `form:"page"`
-	PageSize string `form:"page_size"`
-	Module   string `form:"module,optional"`
-	Result   string `form:"result,optional"`
+	Current *int64 `form:"current,optional"`
+	Size    *int64 `form:"size,optional"`
+	Module  string `form:"module,optional"`
+	Result  string `form:"result,optional"`
 }
 
 type AuditOperPageReq struct {
-	Page     string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current  *int64 `form:"current,optional"`
+	Size     *int64 `form:"size,optional"`
 	Username string `form:"username,optional"`
 	Module   string `form:"module,optional"`
 	Result   string `form:"result,optional"`
 }
 
 type AuditOperPageResp struct {
-	Items    []AuditOperItem `json:"items"`
-	Page     string          `json:"page"`
-	PageSize string          `json:"page_size"`
-	Total    string          `json:"total"`
+	Records []AuditOperItem `json:"records"`
+	Current int64           `json:"current"`
+	Size    int64           `json:"size"`
+	Total   int64           `json:"total"`
+	Pages   int64           `json:"pages"`
 }
 
 type BindEmailConfirmReq struct {
@@ -139,17 +141,18 @@ type BizUserItem struct {
 }
 
 type BizUserPageReq struct {
-	Page     string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current  *int64 `form:"current,optional"`
+	Size     *int64 `form:"size,optional"`
 	Username string `form:"username,optional"`
 	Status   string `form:"status,optional"`
 }
 
 type BizUserPageResp struct {
-	Items    []BizUserItem `json:"items"`
-	Page     string        `json:"page"`
-	PageSize string        `json:"page_size"`
-	Total    string        `json:"total"`
+	Records []BizUserItem `json:"records"`
+	Current int64         `json:"current"`
+	Size    int64         `json:"size"`
+	Total   int64         `json:"total"`
+	Pages   int64         `json:"pages"`
 }
 
 type BizUserUnlockReq struct {
@@ -193,18 +196,19 @@ type ConfigItem struct {
 }
 
 type ConfigPageReq struct {
-	Page      string `form:"page"`
-	PageSize  string `form:"page_size"`
+	Current   *int64 `form:"current,optional"`
+	Size      *int64 `form:"size,optional"`
 	GroupName string `form:"group_name,optional"`
 	ConfigKey string `form:"config_key,optional"`
 	Status    string `form:"status,optional"`
 }
 
 type ConfigPageResp struct {
-	Items    []ConfigItem `json:"items"`
-	Page     string       `json:"page"`
-	PageSize string       `json:"page_size"`
-	Total    string       `json:"total"`
+	Records []ConfigItem `json:"records"`
+	Current int64        `json:"current"`
+	Size    int64        `json:"size"`
+	Total   int64        `json:"total"`
+	Pages   int64        `json:"pages"`
 }
 
 type ConfigPublicItem struct {
@@ -270,8 +274,8 @@ type DictItemDetailReq struct {
 }
 
 type DictItemPageReq struct {
-	Page     string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current  *int64 `form:"current,optional"`
+	Size     *int64 `form:"size,optional"`
 	ParentId string `form:"parent_id"`
 	Label    string `form:"label,optional"`
 	Value    string `form:"value,optional"`
@@ -279,10 +283,11 @@ type DictItemPageReq struct {
 }
 
 type DictItemPageResp struct {
-	Items    []DictInfo `json:"items"`
-	Page     string     `json:"page"`
-	PageSize string     `json:"page_size"`
-	Total    string     `json:"total"`
+	Records []DictInfo `json:"records"`
+	Current int64      `json:"current"`
+	Size    int64      `json:"size"`
+	Total   int64      `json:"total"`
+	Pages   int64      `json:"pages"`
 }
 
 type DictItemUpdateReq struct {
@@ -307,18 +312,19 @@ type DictTypeDetailReq struct {
 }
 
 type DictTypePageReq struct {
-	Page     string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current  *int64 `form:"current,optional"`
+	Size     *int64 `form:"size,optional"`
 	DictCode string `form:"dict_code,optional"`
 	Label    string `form:"label,optional"`
 	Status   string `form:"status,optional"`
 }
 
 type DictTypePageResp struct {
-	Items    []DictInfo `json:"items"`
-	Page     string     `json:"page"`
-	PageSize string     `json:"page_size"`
-	Total    string     `json:"total"`
+	Records []DictInfo `json:"records"`
+	Current int64      `json:"current"`
+	Size    int64      `json:"size"`
+	Total   int64      `json:"total"`
+	Pages   int64      `json:"pages"`
 }
 
 type DictTypeUpdateReq struct {
@@ -374,8 +380,8 @@ type FileKeyReq struct {
 }
 
 type FilePageReq struct {
-	Page         string `form:"page"`
-	PageSize     string `form:"page_size"`
+	Current      *int64 `form:"current,optional"`
+	Size         *int64 `form:"size,optional"`
 	Source       string `form:"source,optional"`
 	OriginalName string `form:"original_name,optional"`
 	ObjectKey    string `form:"object_key,optional"`
@@ -383,10 +389,11 @@ type FilePageReq struct {
 }
 
 type FilePageResp struct {
-	Items    []FileInfo `json:"items"`
-	Page     string     `json:"page"`
-	PageSize string     `json:"page_size"`
-	Total    string     `json:"total"`
+	Records []FileInfo `json:"records"`
+	Current int64      `json:"current"`
+	Size    int64      `json:"size"`
+	Total   int64      `json:"total"`
+	Pages   int64      `json:"pages"`
 }
 
 type FilePutPartReq struct {
@@ -552,19 +559,20 @@ type NoticeInfo struct {
 }
 
 type NoticePageReq struct {
-	Page     string `form:"page"`
-	PageSize string `form:"page_size"`
-	Side     string `form:"side,optional"`
-	Title    string `form:"title,optional"`
-	Type     string `form:"type,optional"`
-	Status   string `form:"status,optional"`
+	Current *int64 `form:"current,optional"`
+	Size    *int64 `form:"size,optional"`
+	Side    string `form:"side,optional"`
+	Title   string `form:"title,optional"`
+	Type    string `form:"type,optional"`
+	Status  string `form:"status,optional"`
 }
 
 type NoticePageResp struct {
-	Items    []NoticeInfo `json:"items"`
-	Page     string       `json:"page"`
-	PageSize string       `json:"page_size"`
-	Total    string       `json:"total"`
+	Records []NoticeInfo `json:"records"`
+	Current int64        `json:"current"`
+	Size    int64        `json:"size"`
+	Total   int64        `json:"total"`
+	Pages   int64        `json:"pages"`
 }
 
 type NoticePublishedDetailReq struct {
@@ -572,11 +580,11 @@ type NoticePublishedDetailReq struct {
 }
 
 type NoticePublishedPageReq struct {
-	Page     string `form:"page"`
-	PageSize string `form:"page_size"`
-	Side     string `form:"side,optional"`
-	Title    string `form:"title,optional"`
-	Type     string `form:"type,optional"`
+	Current *int64 `form:"current,optional"`
+	Size    *int64 `form:"size,optional"`
+	Side    string `form:"side,optional"`
+	Title   string `form:"title,optional"`
+	Type    string `form:"type,optional"`
 }
 
 type NoticeUpdateReq struct {
@@ -630,18 +638,19 @@ type OrgNode struct {
 }
 
 type OrgPageReq struct {
-	Page     string `form:"page"`
-	PageSize string `form:"page_size"`
-	Name     string `form:"name,optional"`
-	Code     string `form:"code,optional"`
-	Status   string `form:"status,optional"`
+	Current *int64 `form:"current,optional"`
+	Size    *int64 `form:"size,optional"`
+	Name    string `form:"name,optional"`
+	Code    string `form:"code,optional"`
+	Status  string `form:"status,optional"`
 }
 
 type OrgPageResp struct {
-	Items    []OrgItem `json:"items"`
-	Page     string    `json:"page"`
-	PageSize string    `json:"page_size"`
-	Total    string    `json:"total"`
+	Records []OrgItem `json:"records"`
+	Current int64     `json:"current"`
+	Size    int64     `json:"size"`
+	Total   int64     `json:"total"`
+	Pages   int64     `json:"pages"`
 }
 
 type OrgTreeReq struct {
@@ -765,8 +774,8 @@ type ResourceNode struct {
 }
 
 type ResourcePageReq struct {
-	Page     string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current  *int64 `form:"current,optional"`
+	Size     *int64 `form:"size,optional"`
 	Name     string `form:"name,optional"`
 	Type     string `form:"type,optional"`
 	ParentId string `form:"parent_id,optional"`
@@ -774,10 +783,11 @@ type ResourcePageReq struct {
 }
 
 type ResourcePageResp struct {
-	Items    []ResourceItem `json:"items"`
-	Page     string         `json:"page"`
-	PageSize string         `json:"page_size"`
-	Total    string         `json:"total"`
+	Records []ResourceItem `json:"records"`
+	Current int64          `json:"current"`
+	Size    int64          `json:"size"`
+	Total   int64          `json:"total"`
+	Pages   int64          `json:"pages"`
 }
 
 type ResourceTreeNode struct {
@@ -865,18 +875,19 @@ type RoleItem struct {
 }
 
 type RolePageReq struct {
-	Page     string `form:"page"`
-	PageSize string `form:"page_size"`
-	Name     string `form:"name,optional"`
-	Code     string `form:"code,optional"`
-	Status   string `form:"status,optional"`
+	Current *int64 `form:"current,optional"`
+	Size    *int64 `form:"size,optional"`
+	Name    string `form:"name,optional"`
+	Code    string `form:"code,optional"`
+	Status  string `form:"status,optional"`
 }
 
 type RolePageResp struct {
-	Items    []RoleItem `json:"items"`
-	Page     string     `json:"page"`
-	PageSize string     `json:"page_size"`
-	Total    string     `json:"total"`
+	Records []RoleItem `json:"records"`
+	Current int64      `json:"current"`
+	Size    int64      `json:"size"`
+	Total   int64      `json:"total"`
+	Pages   int64      `json:"pages"`
 }
 
 type RoleUpdateReq struct {
@@ -890,8 +901,8 @@ type RoleUpdateReq struct {
 }
 
 type SecurityConfigPageReq struct {
-	Page      string `form:"page"`
-	PageSize  string `form:"page_size"`
+	Current   *int64 `form:"current,optional"`
+	Size      *int64 `form:"size,optional"`
 	ConfigKey string `form:"config_key,optional"`
 	Status    string `form:"status,optional"`
 }
@@ -921,17 +932,18 @@ type SessionKickReq struct {
 }
 
 type SessionPageReq struct {
-	Page     string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current  *int64 `form:"current,optional"`
+	Size     *int64 `form:"size,optional"`
 	Realm    string `form:"realm,optional"` // admin | biz；缺省由逻辑返回业务错误
 	Username string `form:"username,optional"`
 }
 
 type SessionPageResp struct {
-	Items    []SessionItem `json:"items"`
-	Page     string        `json:"page"`
-	PageSize string        `json:"page_size"`
-	Total    string        `json:"total"`
+	Records []SessionItem `json:"records"`
+	Current int64         `json:"current"`
+	Size    int64         `json:"size"`
+	Total   int64         `json:"total"`
+	Pages   int64         `json:"pages"`
 }
 
 type SessionStatsResp struct {
@@ -1029,18 +1041,19 @@ type UserItem struct {
 }
 
 type UserPageReq struct {
-	Page     string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current  *int64 `form:"current,optional"`
+	Size     *int64 `form:"size,optional"`
 	Username string `form:"username,optional"`
 	OrgId    string `form:"org_id,optional"`
 	Status   string `form:"status,optional"`
 }
 
 type UserPageResp struct {
-	Items    []UserItem `json:"items"`
-	Page     string     `json:"page"`
-	PageSize string     `json:"page_size"`
-	Total    string     `json:"total"`
+	Records []UserItem `json:"records"`
+	Current int64      `json:"current"`
+	Size    int64      `json:"size"`
+	Total   int64      `json:"total"`
+	Pages   int64      `json:"pages"`
 }
 
 type UserResourcesReq struct {

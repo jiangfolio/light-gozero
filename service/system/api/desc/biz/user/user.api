@@ -36,17 +36,18 @@ type BizUserItem {
 }
 
 type BizUserPageReq {
-	Page     string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current *int64 `form:"current,optional"`
+	Size *int64 `form:"size,optional"`
 	Username string `form:"username,optional"`
 	Status   string `form:"status,optional"`
 }
 
 type BizUserPageResp {
-	Items    []BizUserItem `json:"items"`
-	Page     string        `json:"page"`
-	PageSize string        `json:"page_size"`
-	Total    string        `json:"total"`
+	Records    []BizUserItem `json:"records"`
+	Current     int64        `json:"current"`
+	Size int64        `json:"size"`
+	Total    int64        `json:"total"`
+	Pages    int64 `json:"pages"`
 }
 
 @server (

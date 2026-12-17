@@ -42,8 +42,8 @@ type NoticeDetailReq {
 }
 
 type NoticePageReq {
-	Page     string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current *int64 `form:"current,optional"`
+	Size *int64 `form:"size,optional"`
 	Side     string `form:"side,optional"`
 	Title    string `form:"title,optional"`
 	Type     string `form:"type,optional"`
@@ -51,10 +51,11 @@ type NoticePageReq {
 }
 
 type NoticePageResp {
-	Items    []NoticeInfo `json:"items"`
-	Page     string       `json:"page"`
-	PageSize string       `json:"page_size"`
-	Total    string       `json:"total"`
+	Records    []NoticeInfo `json:"records"`
+	Current     int64       `json:"current"`
+	Size int64       `json:"size"`
+	Total    int64       `json:"total"`
+	Pages    int64 `json:"pages"`
 }
 
 

@@ -21,18 +21,19 @@ type DictTypeDetailReq {
 }
 
 type DictTypePageReq {
-	Page     string `form:"page"`
-	PageSize string `form:"page_size"`
+	Current *int64 `form:"current,optional"`
+	Size *int64 `form:"size,optional"`
 	DictCode string `form:"dict_code,optional"`
 	Label    string `form:"label,optional"`
 	Status   string `form:"status,optional"`
 }
 
 type DictTypePageResp {
-	Items    []DictInfo `json:"items"`
-	Page     string     `json:"page"`
-	PageSize string     `json:"page_size"`
-	Total    string     `json:"total"`
+	Records    []DictInfo `json:"records"`
+	Current     int64     `json:"current"`
+	Size int64     `json:"size"`
+	Total    int64     `json:"total"`
+	Pages    int64 `json:"pages"`
 }
 
 @server (

@@ -106,8 +106,8 @@ assert_ok lim_login "$LIM_LOGIN"
 LIM_TOKEN="$(printf '%s' "$LIM_LOGIN" | json_get "['data']['token']")"
 AUTH_LIM=(-H "Authorization: $LIM_TOKEN" -H 'Content-Type: application/json')
 # 受限用户仅 org/page 可用
-assert_ok lim_org_page_allow "$(curl -sS "${AUTH_LIM[@]}" "$BASE/org/page?page=1&page_size=10")"
-expect_code lim_user_page_deny 403 "$(curl -sS "${AUTH_LIM[@]}" "$BASE/user/page?page=1&page_size=10")"
+assert_ok lim_org_page_allow "$(curl -sS "${AUTH_LIM[@]}" "$BASE/org/page?current=1&size=10")"
+expect_code lim_user_page_deny 403 "$(curl -sS "${AUTH_LIM[@]}" "$BASE/user/page?current=1&size=10")"
 
 # ---------------------------------------------------------------------------
 if should_run profile; then
@@ -208,11 +208,11 @@ assert_ok shortcut_create "$SC"
 SCID="$(printf '%s' "$SC" | json_get "['data']['id']")"
 register_cleanup "shortcut:$SCID"
 assert_ok shortcut_update "$(curl -sS -X POST "${AUTH[@]}" "$BASE/shortcut/update" -d "{\"id\":\"$SCID\",\"sort\":\"2\"}")"
-check_authz home_pub_notice GET "/notice/published/page?page=1&page_size=10&side=admin" "" 1
-PP="$(http_auth GET "/notice/published/page?page=1&page_size=10&side=admin")"
+check_authz home_pub_notice GET "/notice/published/page?current=1&size=10&side=admin" "" 1
+PP="$(http_auth GET "/notice/published/page?current=1&size=10&side=admin")"
 assert_ok notice_published_page "$PP"
 assert_page_shape notice_published_page "$PP"
-PUB_ID="$(printf '%s' "$PP" | python3 -c "import sys,json; d=json.load(sys.stdin); items=d['data']['items']; print(items[0]['id'] if items else '')")"
+PUB_ID="$(printf '%s' "$PP" | python3 -c "import sys,json; d=json.load(sys.stdin); items=d['data']['records']; print(items[0]['id'] if items else '')")"
 if [[ -n "$PUB_ID" ]]; then
   assert_ok notice_published_detail "$(http_auth GET "/notice/published/detail?id=$PUB_ID")"
 fi
@@ -221,13 +221,13 @@ fi
 # ---------------------------------------------------------------------------
 if should_run org; then
 echo "======== 组织管理 ========"
-check_authz org_page GET "/org/page?page=1&page_size=10" "" 1
+check_authz org_page GET "/org/page?current=1&size=10" "" 1
 check_authz org_tree GET "/org/tree"
 check_authz org_detail GET "/org/detail?id=$ORG_ID"
 check_authz org_create POST "/org/create" "{\"parent_id\":\"$ORG_ID\",\"name\":\"x\",\"code\":\"x\",\"sort\":\"1\",\"status\":\"1\"}"
-expect_code org_page_400 400 "$(http_auth GET "/org/page?page=1&page_size=9999")"
+expect_code org_page_400 400 "$(http_auth GET "/org/page?current=1&size=9999")"
 expect_code org_detail_400 400 "$(http_auth GET "/org/detail?id=abc")"
-OP="$(http_auth GET "/org/page?page=1&page_size=20")"
+OP="$(http_auth GET "/org/page?current=1&size=20")"
 assert_ok org_page "$OP"; assert_page_shape org_page "$OP"
 assert_ok org_tree "$(http_auth GET "/org/tree")"
 assert_ok org_detail "$(http_auth GET "/org/detail?id=$ORG_ID")"
@@ -248,9 +248,9 @@ fi
 # ---------------------------------------------------------------------------
 if should_run user; then
 echo "======== 用户管理 ========"
-check_authz user_page GET "/user/page?page=1&page_size=10"
+check_authz user_page GET "/user/page?current=1&size=10"
 check_authz user_detail GET "/user/detail?id=$ME"
-UPAGE="$(http_auth GET "/user/page?page=1&page_size=20")"
+UPAGE="$(http_auth GET "/user/page?current=1&size=20")"
 assert_ok user_page "$UPAGE"; assert_page_shape user_page "$UPAGE"
 expect_code user_create_400 400 "$(curl -sS -X POST "${AUTH[@]}" "$BASE/user/create" -d '{"username":"","password":"x","nickname":"n","org_id":"1","status":"1"}')"
 UNAME="e2e_u_${TS}"
@@ -261,7 +261,7 @@ register_cleanup "user:$UPID"
 assert_ok user_detail "$(http_auth GET "/user/detail?id=$UPID")"
 assert_ok user_update "$(curl -sS -X POST "${AUTH[@]}" "$BASE/user/update" -d "{\"id\":\"$UPID\",\"nickname\":\"E2E用户改\"}")"
 # bind/unlock 无 reauth → 403；绑非保护角色 sys_admin
-SYS_ADMIN_RID="$(curl -sS "${AUTH[@]}" "$BASE/role/page?page=1&page_size=50" | python3 -c "import sys,json; items=json.load(sys.stdin)['data']['items']; print(next(i['id'] for i in items if i.get('code')=='sys_admin'))")"
+SYS_ADMIN_RID="$(curl -sS "${AUTH[@]}" "$BASE/role/page?current=1&size=50" | python3 -c "import sys,json; items=json.load(sys.stdin)['data']['records']; print(next(i['id'] for i in items if i.get('code')=='sys_admin'))")"
 expect_code user_bind_no_reauth 403 "$(curl -sS -X POST "${AUTH[@]}" "$BASE/user/role/bind" -d "{\"user_id\":\"$UPID\",\"role_ids\":[\"$SYS_ADMIN_RID\"]}")"
 refresh_reauth user_bind
 assert_ok user_bind "$(curl -sS -X POST "${AUTH_R[@]}" "$BASE/user/role/bind" -d "{\"user_id\":\"$UPID\",\"role_ids\":[\"$SYS_ADMIN_RID\"]}")"
@@ -281,8 +281,8 @@ fi
 # ---------------------------------------------------------------------------
 if should_run biz_user; then
 echo "======== 门户用户 ========"
-check_authz biz_page GET "/biz/user/page?page=1&page_size=10"
-BP="$(http_auth GET "/biz/user/page?page=1&page_size=20")"
+check_authz biz_page GET "/biz/user/page?current=1&size=10"
+BP="$(http_auth GET "/biz/user/page?current=1&size=20")"
 assert_ok biz_user_page "$BP"; assert_page_shape biz_user_page "$BP"
 expect_code biz_create_400 400 "$(curl -sS -X POST "${AUTH[@]}" "$BASE/biz/user/create" -d '{"username":"","password":"x","nickname":"n","status":"1"}')"
 BUNAME="e2e_biz_${TS}"
@@ -300,8 +300,8 @@ fi
 # ---------------------------------------------------------------------------
 if should_run role; then
 echo "======== 角色管理 ========"
-check_authz role_page GET "/role/page?page=1&page_size=10"
-RP="$(http_auth GET "/role/page?page=1&page_size=20")"
+check_authz role_page GET "/role/page?current=1&size=10"
+RP="$(http_auth GET "/role/page?current=1&size=20")"
 assert_ok role_page "$RP"; assert_page_shape role_page "$RP"
 expect_code role_create_400 400 "$(curl -sS -X POST "${AUTH[@]}" "$BASE/role/create" -d '{"name":"","code":"","data_scope":"1","status":"1"}')"
 RC="$(curl -sS -X POST "${AUTH[@]}" "$BASE/role/create" -d "{\"name\":\"E2E角色\",\"code\":\"e2e_role_${TS}\",\"data_scope\":\"1\",\"status\":\"1\"}")"
@@ -310,7 +310,7 @@ RID="$(printf '%s' "$RC" | json_get "['data']['id']")"
 register_cleanup "role:$RID"
 assert_ok role_detail "$(http_auth GET "/role/detail?id=$RID")"
 assert_ok role_update "$(curl -sS -X POST "${AUTH[@]}" "$BASE/role/update" -d "{\"id\":\"$RID\",\"name\":\"E2E角色改\",\"data_scope\":\"1\"}")"
-RES_ID="$(curl -sS "${AUTH[@]}" "$BASE/resource/page?page=1&page_size=5" | python3 -c "import sys,json; print(json.load(sys.stdin)['data']['items'][0]['id'])")"
+RES_ID="$(curl -sS "${AUTH[@]}" "$BASE/resource/page?current=1&size=5" | python3 -c "import sys,json; print(json.load(sys.stdin)['data']['records'][0]['id'])")"
 expect_code role_bind_no_reauth 403 "$(curl -sS -X POST "${AUTH[@]}" "$BASE/role/resource/bind" -d "{\"role_id\":\"$RID\",\"resource_ids\":[\"$RES_ID\"]}")"
 refresh_reauth role_bind
 assert_ok role_bind "$(curl -sS -X POST "${AUTH_R[@]}" "$BASE/role/resource/bind" -d "{\"role_id\":\"$RID\",\"resource_ids\":[\"$RES_ID\"]}")"
@@ -326,11 +326,11 @@ fi
 # ---------------------------------------------------------------------------
 if should_run resource; then
 echo "======== 资源管理 ========"
-check_authz resource_page GET "/resource/page?page=1&page_size=10"
+check_authz resource_page GET "/resource/page?current=1&size=10"
 check_authz resource_tree GET "/resource/tree"
-RPAGE="$(http_auth GET "/resource/page?page=1&page_size=20")"
+RPAGE="$(http_auth GET "/resource/page?current=1&size=20")"
 assert_ok resource_page "$RPAGE"; assert_page_shape resource_page "$RPAGE"
-DIR_ID="$(curl -sS "${AUTH[@]}" "$BASE/resource/page?page=1&page_size=5&type=directory" | python3 -c "import sys,json; print(json.load(sys.stdin)['data']['items'][0]['id'])")"
+DIR_ID="$(curl -sS "${AUTH[@]}" "$BASE/resource/page?current=1&size=5&type=directory" | python3 -c "import sys,json; print(json.load(sys.stdin)['data']['records'][0]['id'])")"
 assert_ok resource_list "$(http_auth GET "/resource/list?parent_id=$DIR_ID")"
 assert_ok resource_tree "$(http_auth GET "/resource/tree")"
 assert_ok resource_detail "$(http_auth GET "/resource/detail?id=$DIR_ID")"
@@ -347,13 +347,13 @@ fi
 # ---------------------------------------------------------------------------
 if should_run config; then
 echo "======== 系统配置 ========"
-check_authz config_page GET "/config/page?page=1&page_size=20"
-CP="$(http_auth GET "/config/page?page=1&page_size=50&group_name=storage")"
+check_authz config_page GET "/config/page?current=1&size=20"
+CP="$(http_auth GET "/config/page?current=1&size=50&group_name=storage")"
 assert_ok config_page "$CP"; assert_page_shape config_page "$CP"
 assert_ok config_detail "$(http_auth GET "/config/detail?config_key=storage.provider")"
 # 安全分组禁止走通用 detail/page/update
 expect_code config_detail_security_deny 403 "$(http_auth GET "/config/detail?config_key=auth.token_ttl_seconds")"
-expect_code config_page_security_deny 403 "$(http_auth GET "/config/page?page=1&page_size=20&group_name=auth")"
+expect_code config_page_security_deny 403 "$(http_auth GET "/config/page?current=1&size=20&group_name=auth")"
 expect_code config_update_security_deny 403 "$(curl -sS -X POST "${AUTH[@]}" "$BASE/config/update" \
   -d '{"items":[{"config_key":"auth.token_ttl_seconds","config_value":"7200"}]}')"
 ROOT_VAL="$(curl -sS "${AUTH[@]}" "$BASE/config/detail?config_key=storage.local.root" | json_get "['data']['config_value']")"
@@ -364,10 +364,10 @@ fi
 # ---------------------------------------------------------------------------
 if should_run dict; then
 echo "======== 字典管理 ========"
-check_authz dict_type_page GET "/dict/type/page?page=1&page_size=10"
+check_authz dict_type_page GET "/dict/type/page?current=1&size=10"
 # by_code 仅登录
 check_authz dict_by_code GET "/dict/by/code?dict_code=not_exist_code" "" 1
-DTP="$(http_auth GET "/dict/type/page?page=1&page_size=20")"
+DTP="$(http_auth GET "/dict/type/page?current=1&size=20")"
 assert_ok dict_type_page "$DTP"; assert_page_shape dict_type_page "$DTP"
 NEW_CODE="e2e_dict_${TS}"
 expect_code dict_type_create_400 400 "$(curl -sS -X POST "${AUTH[@]}" "$BASE/dict/type/create" -d '{"dict_code":"","label":"","sort":"0","status":"1"}')"
@@ -380,7 +380,7 @@ IC="$(curl -sS -X POST "${AUTH[@]}" "$BASE/dict/item/create" -d "{\"parent_id\":
 assert_ok dict_item_create "$IC"
 IID="$(printf '%s' "$IC" | json_get "['data']['id']")"
 register_cleanup "dict_item:$IID"
-assert_ok dict_item_page "$(http_auth GET "/dict/item/page?page=1&page_size=20&parent_id=$DID")"
+assert_ok dict_item_page "$(http_auth GET "/dict/item/page?current=1&size=20&parent_id=$DID")"
 assert_ok dict_item_detail "$(http_auth GET "/dict/item/detail?id=$IID")"
 assert_ok dict_item_update "$(curl -sS -X POST "${AUTH[@]}" "$BASE/dict/item/update" -d "{\"id\":\"$IID\",\"label\":\"项A改\"}")"
 assert_ok dict_type_update "$(curl -sS -X POST "${AUTH[@]}" "$BASE/dict/type/update" -d "{\"id\":\"$DID\",\"label\":\"E2E字典改\"}")"
@@ -406,8 +406,8 @@ fi
 # ---------------------------------------------------------------------------
 if should_run notice; then
 echo "======== 通知公告 ========"
-check_authz notice_page GET "/notice/page?page=1&page_size=10&side=admin"
-NP="$(http_auth GET "/notice/page?page=1&page_size=20&side=admin")"
+check_authz notice_page GET "/notice/page?current=1&size=10&side=admin"
+NP="$(http_auth GET "/notice/page?current=1&size=20&side=admin")"
 assert_ok notice_page "$NP"; assert_page_shape notice_page "$NP"
 expect_code notice_create_400 400 "$(curl -sS -X POST "${AUTH[@]}" "$BASE/notice/create" -d '{"title":"","content":"","type":"1","side":"admin","sort":"0"}')"
 NC="$(curl -sS -X POST "${AUTH[@]}" "$BASE/notice/create" -d "{\"title\":\"E2E公告\",\"content\":\"内容\",\"type\":\"1\",\"side\":\"admin\",\"sort\":\"0\"}")"
@@ -425,12 +425,12 @@ fi
 # ---------------------------------------------------------------------------
 if should_run security; then
 echo "======== 安全配置 ========"
-check_authz sec_page GET "/config/security/page?page=1&page_size=50"
-SP="$(http_auth GET "/config/security/page?page=1&page_size=50")"
+check_authz sec_page GET "/config/security/page?current=1&size=50"
+SP="$(http_auth GET "/config/security/page?current=1&size=50")"
 assert_ok security_page "$SP"; assert_page_shape security_page "$SP"
 TTL_VAL="$(printf '%s' "$SP" | python3 -c "
 import sys,json
-items=json.load(sys.stdin)['data']['items']
+items=json.load(sys.stdin)['data']['records']
 print(next(i['config_value'] for i in items if i.get('config_key')=='auth.token_ttl_seconds'))
 ")"
 [[ -n "$TTL_VAL" ]] || { echo "FAIL missing auth.token_ttl_seconds in security page" >&2; exit 1; }
@@ -445,13 +445,13 @@ fi
 if should_run session; then
 echo "======== 会话管理 ========"
 check_authz session_stats GET "/session/stats"
-check_authz session_page GET "/session/page?page=1&page_size=10&realm=admin"
+check_authz session_page GET "/session/page?current=1&size=10&realm=admin"
 SS="$(http_auth GET "/session/stats")"
 assert_ok session_stats "$SS"
 assert_has session_stats "$SS" "data.online_total"
-SPG="$(http_auth GET "/session/page?page=1&page_size=10&realm=admin")"
+SPG="$(http_auth GET "/session/page?current=1&size=10&realm=admin")"
 assert_ok session_page "$SPG"; assert_page_shape session_page "$SPG"
-expect_code session_page_400 400 "$(http_auth GET "/session/page?page=1&page_size=10&realm=xx")"
+expect_code session_page_400 400 "$(http_auth GET "/session/page?current=1&size=10&realm=xx")"
 ST="$(http_auth GET "/session/tokens?realm=admin&user_id=$ME")"
 assert_ok session_tokens "$ST"
 expect_code session_kick_no_reauth 403 "$(curl -sS -X POST "${AUTH[@]}" "$BASE/session/kick" -d "{\"realm\":\"admin\",\"user_id\":\"$LIM_UID\"}")"
@@ -459,7 +459,7 @@ expect_code session_kick_no_reauth 403 "$(curl -sS -X POST "${AUTH[@]}" "$BASE/s
 refresh_reauth kick
 assert_ok session_kick "$(curl -sS -X POST "${AUTH_R[@]}" "$BASE/session/kick" -d "{\"realm\":\"admin\",\"user_id\":\"$LIM_UID\"}")"
 # 受限 token 应失效
-expect_code lim_after_kick 401 "$(curl -sS -H "Authorization: $LIM_TOKEN" "$BASE/org/page?page=1&page_size=1")"
+expect_code lim_after_kick 401 "$(curl -sS -H "Authorization: $LIM_TOKEN" "$BASE/org/page?current=1&size=1")"
 # 重新登录受限用户供后续 403
 clear_admin_rl
 LIM_LOGIN="$(login_sys "$LIM_USER" "$LIM_PASS")"
@@ -471,16 +471,16 @@ fi
 # ---------------------------------------------------------------------------
 if should_run audit; then
 echo "======== 登录/操作日志 ========"
-check_authz audit_login GET "/audit/login/page?page=1&page_size=10"
-check_authz audit_oper GET "/audit/oper/page?page=1&page_size=10"
-check_authz audit_my_login GET "/audit/my/login/page?page=1&page_size=10" "" 1
-check_authz audit_my_oper GET "/audit/my/oper/page?page=1&page_size=10" "" 1
-ALP="$(http_auth GET "/audit/login/page?page=1&page_size=10")"
+check_authz audit_login GET "/audit/login/page?current=1&size=10"
+check_authz audit_oper GET "/audit/oper/page?current=1&size=10"
+check_authz audit_my_login GET "/audit/my/login/page?current=1&size=10" "" 1
+check_authz audit_my_oper GET "/audit/my/oper/page?current=1&size=10" "" 1
+ALP="$(http_auth GET "/audit/login/page?current=1&size=10")"
 assert_ok audit_login_page "$ALP"; assert_page_shape audit_login_page "$ALP"
-AOP="$(http_auth GET "/audit/oper/page?page=1&page_size=10")"
+AOP="$(http_auth GET "/audit/oper/page?current=1&size=10")"
 assert_ok audit_oper_page "$AOP"; assert_page_shape audit_oper_page "$AOP"
-assert_ok audit_my_login "$(http_auth GET "/audit/my/login/page?page=1&page_size=10")"
-assert_ok audit_my_oper "$(http_auth GET "/audit/my/oper/page?page=1&page_size=10")"
+assert_ok audit_my_login "$(http_auth GET "/audit/my/login/page?current=1&size=10")"
+assert_ok audit_my_oper "$(http_auth GET "/audit/my/oper/page?current=1&size=10")"
 assert_ok audit_integrity "$(http_auth GET "/audit/integrity/check?limit=20")"
 # export 无 reauth / 无登录
 EXP_U="$(curl -sS -o /tmp/e2e_audit_u.csv -w '%{http_code}' "$BASE/audit/login/export?created_from=2020-01-01%2000:00:00&created_to=2099-01-01%2000:00:00")"
@@ -515,10 +515,10 @@ restore_file_storage_cfg() {
 trap 'restore_file_storage_cfg; do_cleanup' EXIT
 refresh_reauth file_local
 assert_ok set_storage_local_private "$(curl -sS -X POST "${AUTH_R[@]}" "$BASE/config/update" -d '{"items":[{"config_key":"storage.provider","config_value":"local"},{"config_key":"storage.access_mode","config_value":"private"}]}')"
-check_authz file_page GET "/file/page?page=1&page_size=10&source=sys"
-FP="$(http_auth GET "/file/page?page=1&page_size=10&source=sys")"
+check_authz file_page GET "/file/page?current=1&size=10&source=sys"
+FP="$(http_auth GET "/file/page?current=1&size=10&source=sys")"
 assert_ok file_page "$FP"; assert_page_shape file_page "$FP"
-expect_code file_page_bad_source 400 "$(http_auth GET "/file/page?page=1&page_size=10&source=xx")"
+expect_code file_page_bad_source 400 "$(http_auth GET "/file/page?current=1&size=10&source=xx")"
 expect_code file_init_400 400 "$(curl -sS -X POST "${AUTH[@]}" "$BASE/file/upload/init" -d '{"original_name":""}')"
 # 危险扩展名 / 空 Content-Type 应拒绝
 expect_code file_init_deny_exe 400 "$(curl -sS -X POST "${AUTH[@]}" "$BASE/file/upload/init" -d '{"original_name":"x.exe","content_type":"application/octet-stream"}')"
@@ -598,7 +598,7 @@ QKEY="$(python3 -c "import urllib.parse; print(urllib.parse.quote('''$OKEY'''))"
 PUBB="$(curl -sS "$BASE/file/public?key=$QKEY")"
 expect_code file_public_private 403 "$PUBB"
 # biz 源列表
-assert_ok file_page_biz "$(http_auth GET "/file/page?page=1&page_size=10&source=biz")"
+assert_ok file_page_biz "$(http_auth GET "/file/page?current=1&size=10&source=biz")"
 # 硬删 private 文件
 assert_ok file_delete "$(curl -sS -X POST "${AUTH[@]}" "$BASE/file/delete" -d "{\"ids\":[\"$FID\"],\"source\":\"sys\"}")"
 CLEANUP_IDS=($(printf '%s\n' "${CLEANUP_IDS[@]+"${CLEANUP_IDS[@]}"}" | grep -v "^file:$FID$" || true))

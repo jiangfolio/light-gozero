@@ -128,16 +128,16 @@
         "operationId": "audit/LoginAuditLoginPage",
         "parameters": [
           {
-            "type": "string",
-            "name": "page",
+            "type": "integer",
+            "name": "current",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
-            "type": "string",
-            "name": "page_size",
+            "type": "integer",
+            "name": "size",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
             "type": "string",
@@ -194,16 +194,16 @@
         "operationId": "audit/MyAuditMyLoginPage",
         "parameters": [
           {
-            "type": "string",
-            "name": "page",
+            "type": "integer",
+            "name": "current",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
-            "type": "string",
-            "name": "page_size",
+            "type": "integer",
+            "name": "size",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
             "type": "string",
@@ -254,16 +254,16 @@
         "operationId": "audit/MyAuditMyOperPage",
         "parameters": [
           {
-            "type": "string",
-            "name": "page",
+            "type": "integer",
+            "name": "current",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
-            "type": "string",
-            "name": "page_size",
+            "type": "integer",
+            "name": "size",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
             "type": "string",
@@ -377,16 +377,16 @@
         "operationId": "audit/OperAuditOperPage",
         "parameters": [
           {
-            "type": "string",
-            "name": "page",
+            "type": "integer",
+            "name": "current",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
-            "type": "string",
-            "name": "page_size",
+            "type": "integer",
+            "name": "size",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
             "type": "string",
@@ -973,16 +973,16 @@
         "operationId": "biz/UserBizUserPage",
         "parameters": [
           {
-            "type": "string",
-            "name": "page",
+            "type": "integer",
+            "name": "current",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
-            "type": "string",
-            "name": "page_size",
+            "type": "integer",
+            "name": "size",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
             "type": "string",
@@ -1163,16 +1163,16 @@
         "operationId": "config/ManageConfigPage",
         "parameters": [
           {
-            "type": "string",
-            "name": "page",
+            "type": "integer",
+            "name": "current",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
-            "type": "string",
-            "name": "page_size",
+            "type": "integer",
+            "name": "size",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
             "type": "string",
@@ -1270,16 +1270,16 @@
         "operationId": "config/SecuritySecurityConfigPage",
         "parameters": [
           {
-            "type": "string",
-            "name": "page",
+            "type": "integer",
+            "name": "current",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
-            "type": "string",
-            "name": "page_size",
+            "type": "integer",
+            "name": "size",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
             "type": "string",
@@ -1590,16 +1590,16 @@
         "operationId": "dict/ItemDictItemPage",
         "parameters": [
           {
-            "type": "string",
-            "name": "page",
+            "type": "integer",
+            "name": "current",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
-            "type": "string",
-            "name": "page_size",
+            "type": "integer",
+            "name": "size",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
             "type": "string",
@@ -1839,16 +1839,16 @@
         "operationId": "dict/DicttypeDictTypePage",
         "parameters": [
           {
-            "type": "string",
-            "name": "page",
+            "type": "integer",
+            "name": "current",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
-            "type": "string",
-            "name": "page_size",
+            "type": "integer",
+            "name": "size",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
             "type": "string",
@@ -2122,16 +2122,16 @@
         "operationId": "file/ManageFilePage",
         "parameters": [
           {
-            "type": "string",
-            "name": "page",
+            "type": "integer",
+            "name": "current",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
-            "type": "string",
-            "name": "page_size",
+            "type": "integer",
+            "name": "size",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
             "type": "string",
@@ -2675,16 +2675,16 @@
         "operationId": "noticeNoticePage",
         "parameters": [
           {
-            "type": "string",
-            "name": "page",
+            "type": "integer",
+            "name": "current",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
-            "type": "string",
-            "name": "page_size",
+            "type": "integer",
+            "name": "size",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
             "type": "string",
@@ -2801,16 +2801,16 @@
         "operationId": "notice/PublishedNoticePublishedPage",
         "parameters": [
           {
-            "type": "string",
-            "name": "page",
+            "type": "integer",
+            "name": "current",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
-            "type": "string",
-            "name": "page_size",
+            "type": "integer",
+            "name": "size",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
             "type": "string",
@@ -3044,16 +3044,16 @@
         "operationId": "orgOrgPage",
         "parameters": [
           {
-            "type": "string",
-            "name": "page",
+            "type": "integer",
+            "name": "current",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
-            "type": "string",
-            "name": "page_size",
+            "type": "integer",
+            "name": "size",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
             "type": "string",
@@ -3488,16 +3488,16 @@
         "operationId": "resourceResourcePage",
         "parameters": [
           {
-            "type": "string",
-            "name": "page",
+            "type": "integer",
+            "name": "current",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
-            "type": "string",
-            "name": "page_size",
+            "type": "integer",
+            "name": "size",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
             "type": "string",
@@ -3797,16 +3797,16 @@
         "operationId": "role/ManageRolePage",
         "parameters": [
           {
-            "type": "string",
-            "name": "page",
+            "type": "integer",
+            "name": "current",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
-            "type": "string",
-            "name": "page_size",
+            "type": "integer",
+            "name": "size",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
             "type": "string",
@@ -4009,16 +4009,16 @@
         "operationId": "sessionSessionPage",
         "parameters": [
           {
-            "type": "string",
-            "name": "page",
+            "type": "integer",
+            "name": "current",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
-            "type": "string",
-            "name": "page_size",
+            "type": "integer",
+            "name": "size",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
             "type": "string",
@@ -4532,16 +4532,16 @@
         "operationId": "user/ManageUserPage",
         "parameters": [
           {
-            "type": "string",
-            "name": "page",
+            "type": "integer",
+            "name": "current",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
-            "type": "string",
-            "name": "page_size",
+            "type": "integer",
+            "name": "size",
             "in": "query",
-            "required": true
+            "allowEmptyValue": true
           },
           {
             "type": "string",
@@ -4867,26 +4867,30 @@
     "AuditLoginPageResp": {
       "type": "object",
       "required": [
-        "items",
-        "page",
-        "page_size",
-        "total"
+        "records",
+        "current",
+        "size",
+        "total",
+        "pages"
       ],
       "properties": {
-        "items": {
+        "current": {
+          "type": "integer"
+        },
+        "pages": {
+          "type": "integer"
+        },
+        "records": {
           "type": "array",
           "items": {
             "$ref": "#/definitions/AuditLoginItem"
           }
         },
-        "page": {
-          "type": "string"
-        },
-        "page_size": {
-          "type": "string"
+        "size": {
+          "type": "integer"
         },
         "total": {
-          "type": "string"
+          "type": "integer"
         }
       }
     },
@@ -4965,26 +4969,30 @@
     "AuditOperPageResp": {
       "type": "object",
       "required": [
-        "items",
-        "page",
-        "page_size",
-        "total"
+        "records",
+        "current",
+        "size",
+        "total",
+        "pages"
       ],
       "properties": {
-        "items": {
+        "current": {
+          "type": "integer"
+        },
+        "pages": {
+          "type": "integer"
+        },
+        "records": {
           "type": "array",
           "items": {
             "$ref": "#/definitions/AuditOperItem"
           }
         },
-        "page": {
-          "type": "string"
-        },
-        "page_size": {
-          "type": "string"
+        "size": {
+          "type": "integer"
         },
         "total": {
-          "type": "string"
+          "type": "integer"
         }
       }
     },
@@ -5105,26 +5113,30 @@
     "BizUserPageResp": {
       "type": "object",
       "required": [
-        "items",
-        "page",
-        "page_size",
-        "total"
+        "records",
+        "current",
+        "size",
+        "total",
+        "pages"
       ],
       "properties": {
-        "items": {
+        "current": {
+          "type": "integer"
+        },
+        "pages": {
+          "type": "integer"
+        },
+        "records": {
           "type": "array",
           "items": {
             "$ref": "#/definitions/BizUserItem"
           }
         },
-        "page": {
-          "type": "string"
-        },
-        "page_size": {
-          "type": "string"
+        "size": {
+          "type": "integer"
         },
         "total": {
-          "type": "string"
+          "type": "integer"
         }
       }
     },
@@ -5249,26 +5261,30 @@
     "ConfigPageResp": {
       "type": "object",
       "required": [
-        "items",
-        "page",
-        "page_size",
-        "total"
+        "records",
+        "current",
+        "size",
+        "total",
+        "pages"
       ],
       "properties": {
-        "items": {
+        "current": {
+          "type": "integer"
+        },
+        "pages": {
+          "type": "integer"
+        },
+        "records": {
           "type": "array",
           "items": {
             "$ref": "#/definitions/ConfigItem"
           }
         },
-        "page": {
-          "type": "string"
-        },
-        "page_size": {
-          "type": "string"
+        "size": {
+          "type": "integer"
         },
         "total": {
-          "type": "string"
+          "type": "integer"
         }
       }
     },
@@ -5466,26 +5482,30 @@
     "DictItemPageResp": {
       "type": "object",
       "required": [
-        "items",
-        "page",
-        "page_size",
-        "total"
+        "records",
+        "current",
+        "size",
+        "total",
+        "pages"
       ],
       "properties": {
-        "items": {
+        "current": {
+          "type": "integer"
+        },
+        "pages": {
+          "type": "integer"
+        },
+        "records": {
           "type": "array",
           "items": {
             "$ref": "#/definitions/DictInfo"
           }
         },
-        "page": {
-          "type": "string"
-        },
-        "page_size": {
-          "type": "string"
+        "size": {
+          "type": "integer"
         },
         "total": {
-          "type": "string"
+          "type": "integer"
         }
       }
     },
@@ -5548,26 +5568,30 @@
     "DictTypePageResp": {
       "type": "object",
       "required": [
-        "items",
-        "page",
-        "page_size",
-        "total"
+        "records",
+        "current",
+        "size",
+        "total",
+        "pages"
       ],
       "properties": {
-        "items": {
+        "current": {
+          "type": "integer"
+        },
+        "pages": {
+          "type": "integer"
+        },
+        "records": {
           "type": "array",
           "items": {
             "$ref": "#/definitions/DictInfo"
           }
         },
-        "page": {
-          "type": "string"
-        },
-        "page_size": {
-          "type": "string"
+        "size": {
+          "type": "integer"
         },
         "total": {
-          "type": "string"
+          "type": "integer"
         }
       }
     },
@@ -5715,26 +5739,30 @@
     "FilePageResp": {
       "type": "object",
       "required": [
-        "items",
-        "page",
-        "page_size",
-        "total"
+        "records",
+        "current",
+        "size",
+        "total",
+        "pages"
       ],
       "properties": {
-        "items": {
+        "current": {
+          "type": "integer"
+        },
+        "pages": {
+          "type": "integer"
+        },
+        "records": {
           "type": "array",
           "items": {
             "$ref": "#/definitions/FileInfo"
           }
         },
-        "page": {
-          "type": "string"
-        },
-        "page_size": {
-          "type": "string"
+        "size": {
+          "type": "integer"
         },
         "total": {
-          "type": "string"
+          "type": "integer"
         }
       }
     },
@@ -6259,26 +6287,30 @@
     "NoticePageResp": {
       "type": "object",
       "required": [
-        "items",
-        "page",
-        "page_size",
-        "total"
+        "records",
+        "current",
+        "size",
+        "total",
+        "pages"
       ],
       "properties": {
-        "items": {
+        "current": {
+          "type": "integer"
+        },
+        "pages": {
+          "type": "integer"
+        },
+        "records": {
           "type": "array",
           "items": {
             "$ref": "#/definitions/NoticeInfo"
           }
         },
-        "page": {
-          "type": "string"
-        },
-        "page_size": {
-          "type": "string"
+        "size": {
+          "type": "integer"
         },
         "total": {
-          "type": "string"
+          "type": "integer"
         }
       }
     },
@@ -6454,26 +6486,30 @@
     "OrgPageResp": {
       "type": "object",
       "required": [
-        "items",
-        "page",
-        "page_size",
-        "total"
+        "records",
+        "current",
+        "size",
+        "total",
+        "pages"
       ],
       "properties": {
-        "items": {
+        "current": {
+          "type": "integer"
+        },
+        "pages": {
+          "type": "integer"
+        },
+        "records": {
           "type": "array",
           "items": {
             "$ref": "#/definitions/OrgItem"
           }
         },
-        "page": {
-          "type": "string"
-        },
-        "page_size": {
-          "type": "string"
+        "size": {
+          "type": "integer"
         },
         "total": {
-          "type": "string"
+          "type": "integer"
         }
       }
     },
@@ -6841,26 +6877,30 @@
     "ResourcePageResp": {
       "type": "object",
       "required": [
-        "items",
-        "page",
-        "page_size",
-        "total"
+        "records",
+        "current",
+        "size",
+        "total",
+        "pages"
       ],
       "properties": {
-        "items": {
+        "current": {
+          "type": "integer"
+        },
+        "pages": {
+          "type": "integer"
+        },
+        "records": {
           "type": "array",
           "items": {
             "$ref": "#/definitions/ResourceItem"
           }
         },
-        "page": {
-          "type": "string"
-        },
-        "page_size": {
-          "type": "string"
+        "size": {
+          "type": "integer"
         },
         "total": {
-          "type": "string"
+          "type": "integer"
         }
       }
     },
@@ -7142,26 +7182,30 @@
     "RolePageResp": {
       "type": "object",
       "required": [
-        "items",
-        "page",
-        "page_size",
-        "total"
+        "records",
+        "current",
+        "size",
+        "total",
+        "pages"
       ],
       "properties": {
-        "items": {
+        "current": {
+          "type": "integer"
+        },
+        "pages": {
+          "type": "integer"
+        },
+        "records": {
           "type": "array",
           "items": {
             "$ref": "#/definitions/RoleItem"
           }
         },
-        "page": {
-          "type": "string"
-        },
-        "page_size": {
-          "type": "string"
+        "size": {
+          "type": "integer"
         },
         "total": {
-          "type": "string"
+          "type": "integer"
         }
       }
     },
@@ -7286,26 +7330,30 @@
     "SessionPageResp": {
       "type": "object",
       "required": [
-        "items",
-        "page",
-        "page_size",
-        "total"
+        "records",
+        "current",
+        "size",
+        "total",
+        "pages"
       ],
       "properties": {
-        "items": {
+        "current": {
+          "type": "integer"
+        },
+        "pages": {
+          "type": "integer"
+        },
+        "records": {
           "type": "array",
           "items": {
             "$ref": "#/definitions/SessionItem"
           }
         },
-        "page": {
-          "type": "string"
-        },
-        "page_size": {
-          "type": "string"
+        "size": {
+          "type": "integer"
         },
         "total": {
-          "type": "string"
+          "type": "integer"
         }
       }
     },
@@ -7601,26 +7649,30 @@
     "UserPageResp": {
       "type": "object",
       "required": [
-        "items",
-        "page",
-        "page_size",
-        "total"
+        "records",
+        "current",
+        "size",
+        "total",
+        "pages"
       ],
       "properties": {
-        "items": {
+        "current": {
+          "type": "integer"
+        },
+        "pages": {
+          "type": "integer"
+        },
+        "records": {
           "type": "array",
           "items": {
             "$ref": "#/definitions/UserItem"
           }
         },
-        "page": {
-          "type": "string"
-        },
-        "page_size": {
-          "type": "string"
+        "size": {
+          "type": "integer"
         },
         "total": {
-          "type": "string"
+          "type": "integer"
         }
       }
     },

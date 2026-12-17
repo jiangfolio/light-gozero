@@ -1,8 +1,8 @@
 syntax = "v1"
 
 type SecurityConfigPageReq {
-	Page      string `form:"page"`
-	PageSize  string `form:"page_size"`
+	Current *int64 `form:"current,optional"`
+	Size *int64 `form:"size,optional"`
 	ConfigKey string `form:"config_key,optional"`
 	Status    string `form:"status,optional"`
 }

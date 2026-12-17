@@ -50,11 +50,11 @@ async function loadData() {
   try {
     // 个人视角：用户名由后端从会话取，前端不传
     const resp = await pageMyAuditLogin({
-      page: String(pageNum.value),
-      page_size: String(pageSize.value),
+      current: pageNum.value,
+      size: pageSize.value,
       result: queryForm.result,
     })
-    tableData.value = resp.items ?? []
+    tableData.value = resp.records ?? []
     total.value = Number(resp.total || 0)
   } catch (e: unknown) {
     const err = e as { message?: string }
@@ -74,8 +74,8 @@ function onReset() {
   onSearch()
 }
 
-function onPageChange(page: number, size: number) {
-  pageNum.value = page
+function onPageChange(current: number, size: number) {
+  pageNum.value = current
   pageSize.value = size
   loadData()
 }
